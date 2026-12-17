@@ -12,8 +12,8 @@ import json
 import time
 from pathlib import Path
 
-from asr_official_eval import PROTOCOL, corpus_cer, exact_rate, norm, sentence_cer
-from eval_data_utils import eval_only_fields
+from reproduction.evaluation.asr_official_eval import PROTOCOL, corpus_cer, exact_rate, norm, sentence_cer
+from reproduction.evaluation.eval_data_utils import eval_only_fields
 
 
 def choose_device(requested: str) -> str:

@@ -11,7 +11,7 @@ STRESS_MANIFEST="${STRESS_MANIFEST:-data/eval_aishell_dev_stress_nospeech.jsonl}
 cd "$PROJECT_ROOT"
 mkdir -p data/paper_eval logs
 
-command=("$PYTHON_BIN" -u eval_no_speech_prob.py \
+command=("$PYTHON_BIN" -u -m reproduction.evaluation.eval_no_speech_prob \
   --manifest "$STRESS_MANIFEST" \
   --model "$BASE_MODEL" \
   --adapter "$ADAPTER" \

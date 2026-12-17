@@ -16,7 +16,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from eval_data_utils import is_eval_only_row
+from reproduction.evaluation.eval_data_utils import is_eval_only_row
 
 
 def read_jsonl(path: Path) -> list[dict]:

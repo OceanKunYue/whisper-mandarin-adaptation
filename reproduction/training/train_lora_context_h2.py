@@ -18,9 +18,9 @@ from torch.utils.data import Dataset
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-from asr_official_eval import PROTOCOL, corpus_cer, exact_rate
-from eval_data_utils import is_eval_only_row, load_audio
-from train_lora_knife1 import Collator
+from reproduction.evaluation.asr_official_eval import PROTOCOL, corpus_cer, exact_rate
+from reproduction.evaluation.eval_data_utils import is_eval_only_row, load_audio
+from reproduction.training.train_lora_knife1 import Collator
 
 DEFAULT_MODEL = "openai/whisper-large-v3-turbo"
 DEFAULT_TRAIN = "data/h2/aishell_train_60000.jsonl"

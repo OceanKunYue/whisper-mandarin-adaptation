@@ -11,8 +11,8 @@ import csv
 import json
 from pathlib import Path
 
-from eval_data_utils import eval_only_fields
-from extract_common_voice_sample import (
+from reproduction.evaluation.eval_data_utils import eval_only_fields
+from reproduction.data_prep.extract_common_voice_sample import (
     DEFAULT_TAR,
     archive_clip_name,
     extract_clips,

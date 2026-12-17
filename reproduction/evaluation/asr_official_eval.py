@@ -7,7 +7,7 @@ Homophone target-word eval stays on error_types (light) unless you change it.
 """
 from __future__ import annotations
 
-from whisper_basic_norm import whisper_basic_then_chars
+from reproduction.evaluation.whisper_basic_norm import whisper_basic_then_chars
 
 PROTOCOL = "whisper.BasicTextNormalizer+strip_space_char_CER"
 

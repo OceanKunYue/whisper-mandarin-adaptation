@@ -10,7 +10,7 @@ from pathlib import Path
 
 import torch
 
-from analyze_lora_subspaces import (
+from reproduction.analysis.analyze_lora_subspaces import (
     adapter_weights,
     compact_svd,
     matrix_cosine,

@@ -6,12 +6,20 @@ Reproduction companion to *Progressive Low-Rank Adaptation of Whisper for Mandar
 
 | Location | Contents |
 | --- | --- |
-| `train_*.py`, `configs/`, `scripts/run_*.sh` | General adaptation, progressive continuation, single-stage and partial-decoder training |
-| `prepare_*.py`, `extract_*.py`, `build_*.py`, `scripts/build_*.py` | Dataset preparation and mixture construction |
-| `eval_*.py`, `asr_official_eval.py`, `whisper_basic_norm.py`, `scripts/eval_*.sh` | Decoding, normalization, and scoring |
-| `analyze_*.py`, `compare_noali_subspaces.py`, `summarize_lora_subspaces.py` | Low-rank update and activation diagnostics |
-| `meeting_cluster_bootstrap.py`, `paired_cer_significance.py` | Meeting-level bootstrap and the separate utterance-level analysis |
+| `reproduction/data_prep/` | Corpus preparation and mixture construction |
+| `reproduction/training/` | General adaptation, progressive continuation, single-stage and partial-decoder training |
+| `reproduction/evaluation/` | Decoding, normalization, CER and robustness scoring |
+| `reproduction/analysis/` | Meeting-cluster statistics, low-rank updates and activation diagnostics |
+| `scripts/`, `configs/` | Shell launchers and experiment settings |
 | `results/` | Manuscript Tables 2–13 and A.1–A.2 as CSV, plus the three headline paired comparisons |
+
+Run the commands from the repository root. Use `python -m reproduction.<category>.<module> --help` for module options.
+
+| Paper comparison | Entry points | Reported values |
+| --- | --- | --- |
+| Fixed Stage 2 update 800 | `scripts/run_h3a_full.sh`, `scripts/run_h3a_noali.sh`, then `scripts/eval_public.sh` with the update-800 adapters | `results/meeting_comparisons.csv` |
+| Single-stage mixtures | `reproduction.training.train_single_stage`, then `scripts/eval_public.sh` for each selected adapter | `results/table_a1.csv`, `results/table_a2.csv`, `results/meeting_comparisons.csv` |
+| Meeting-cluster paired inference | `reproduction.analysis.meeting_cluster_bootstrap` | `results/table_06.csv`, `results/meeting_comparisons.csv` |
 
 ## Environment and data
 
@@ -31,7 +39,7 @@ bash scripts/run_h3a_full.sh
 bash scripts/run_h3a_noali.sh
 ```
 
-Use the Stage 1 update-4,000 adapter for the Stage 2 comparisons. Consult Table A.1 for the evaluated checkpoints. Keep the w/o Target update-800 checkpoint for the fixed-update contrast, separately from the representative update-600 checkpoint. Stage 2 candidate mixtures (AISHELL-1 / Common Voice / AliMeeting) are 21,000 / 24,000 / 15,000 for Full, 30,301 / 29,699 / 0 for w/o Target, and 27,000 / 27,000 / 6,000 for the 10% replay comparison. The A1-E cap is 4,800 and its reported checkpoint is 2,000. A1-T has a cap of 6,607 with the selected checkpoints recorded in Table A.1. Use `train_single_stage.py --help` and the paper settings for single-stage runs. Some cloud-only assets and the final Standard LoRA launcher have not been recovered in this package.
+Use the Stage 1 update-4,000 adapter for the Stage 2 comparisons. Consult Table A.1 for the evaluated checkpoints. Keep the w/o Target update-800 checkpoint for the fixed-update contrast, separately from the representative update-600 checkpoint. Stage 2 candidate mixtures (AISHELL-1 / Common Voice / AliMeeting) are 21,000 / 24,000 / 15,000 for Full, 30,301 / 29,699 / 0 for w/o Target, and 27,000 / 27,000 / 6,000 for the 10% replay comparison. The A1-E cap is 4,800 and its reported checkpoint is 2,000. A1-T has a cap of 6,607 with the selected checkpoints recorded in Table A.1. Use `python -m reproduction.training.train_single_stage --help` and the paper settings for single-stage runs. Some cloud-only assets and the final Standard LoRA launcher have not been recovered in this package.
 
 Set `ADAPTER`, `MODEL_TAG`, `AISHELL_WAV_ROOT`, `AISHELL_TRANSCRIPT`, `CV_TEST_MANIFEST`, `WENET_NET_MANIFEST`, and `WENET_MEETING_MANIFEST` to local values, then run `bash scripts/eval_public.sh`.
 
@@ -40,11 +48,11 @@ Set `ADAPTER`, `MODEL_TAG`, `AISHELL_WAV_ROOT`, `AISHELL_TRANSCRIPT`, `CV_TEST_M
 The companion implementation uses normalized character edit counts, resamples meetings as clusters, and applies the same draws to each fitted seed pair. Use `--pair` once for a single model pair or once per seed pair for the pooled comparison. Supply a CSV covering exactly the evaluated IDs with columns `id,meeting_id`. Group by actual meetings from the original metadata, including recording date, venue and session, rather than treating each utterance or audio segment as an independent meeting.
 
 ```bash
-python meeting_cluster_bootstrap.py \
+python -m reproduction.analysis.meeting_cluster_bootstrap \
   --pair /path/system_a.jsonl /path/system_b.jsonl \
   --mapping /path/meeting_ids.csv --seed 42 --replicates 20000
 ```
 
 The seed shown is an example. The original archived mapping and bootstrap random seed were unavailable when assembling this release. The expected paper subset has 8,370 utterances, 197 meetings, and 220,385 normalized reference characters. The reported intervals condition on the fitted models.
 
-`whisper_basic_norm.py` adapts the Whisper normalizer by OpenAI under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party corpora retain their own terms.
+`reproduction/evaluation/whisper_basic_norm.py` adapts the Whisper normalizer by OpenAI under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party corpora retain their own terms.

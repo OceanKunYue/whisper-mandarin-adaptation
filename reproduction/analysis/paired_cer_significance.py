@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from asr_official_eval import norm
+from reproduction.evaluation.asr_official_eval import norm
 
 
 def edit_distance(reference: str, hypothesis: str) -> int:

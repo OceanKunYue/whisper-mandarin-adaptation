@@ -15,7 +15,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from extract_common_voice_sample import archive_clip_name, extract_clips, find_and_extract_tsvs
+from reproduction.data_prep.extract_common_voice_sample import archive_clip_name, extract_clips, find_and_extract_tsvs
 
 SEED = 20260909
 

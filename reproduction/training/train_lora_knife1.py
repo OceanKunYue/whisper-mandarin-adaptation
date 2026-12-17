@@ -15,12 +15,12 @@ from torch.utils.data import Dataset
 
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MANIFEST = "data/ft_mix_train.jsonl"
 DEFAULT_OUT = "exp/lora_knife1"
 
 
-from eval_data_utils import refuse_eval_only_row
+from reproduction.evaluation.eval_data_utils import refuse_eval_only_row
 
 
 def load_audio(path: str, target_sr: int = 16000) -> np.ndarray:

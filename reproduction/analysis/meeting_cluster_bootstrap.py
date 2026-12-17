@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from asr_official_eval import edits, norm
-from paired_cer_significance import read_jsonl, reference_text
+from reproduction.evaluation.asr_official_eval import edits, norm
+from reproduction.analysis.paired_cer_significance import read_jsonl, reference_text
 
 
 def main():

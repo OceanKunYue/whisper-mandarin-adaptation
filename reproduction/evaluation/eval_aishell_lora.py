@@ -11,7 +11,7 @@ import torch
 
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 CLOUD_HF_CACHE = Path("data/hf-cache")
 
 
@@ -35,8 +35,8 @@ def resolve_base(repo_id: str) -> str:
     return repo_id
 
 
-from asr_official_eval import PROTOCOL as NORM_PROTOCOL
-from asr_official_eval import norm, sentence_cer as cer
+from reproduction.evaluation.asr_official_eval import PROTOCOL as NORM_PROTOCOL
+from reproduction.evaluation.asr_official_eval import norm, sentence_cer as cer
 
 
 def load_transcript(path: Path) -> dict[str, str]:

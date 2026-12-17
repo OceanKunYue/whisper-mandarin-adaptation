@@ -15,7 +15,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from eval_data_utils import is_eval_only_row
+from reproduction.evaluation.eval_data_utils import is_eval_only_row
 
 CLOUD = Path(".")
 AISHELL = Path("data/aishell-1/data_aishell")

@@ -8,7 +8,7 @@ BASE_MODEL="${BASE_MODEL:-openai/whisper-large-v3-turbo}"
 cd "$PROJECT_ROOT"
 mkdir -p exp logs
 
-exec "$PYTHON_BIN" -u train_lora_h3.py \
+exec "$PYTHON_BIN" -u -m reproduction.training.train_lora_h3 \
   --model "$BASE_MODEL" \
   --train-manifest "${H3_TRAIN_MANIFEST:-data/h3/h3a_train_ali25_cv40_aishell35.jsonl}" \
   --dev-manifest "${H3_DEV_MANIFEST:-data/h3/h3a_dev_ali_cv_aishell.jsonl}" \

@@ -17,28 +17,28 @@ FLEURS_TEST_MANIFEST="${FLEURS_TEST_MANIFEST:-}"
 cd "$PROJECT_ROOT"
 mkdir -p data/paper_eval logs
 
-"$PYTHON_BIN" -u eval_aishell_lora.py \
+"$PYTHON_BIN" -u -m reproduction.evaluation.eval_aishell_lora \
   --adapter "$ADAPTER" --base "$BASE_MODEL" \
   --wav-root "$AISHELL_WAV_ROOT" --transcript "$AISHELL_TRANSCRIPT" \
   --out "data/paper_eval/aishell1_test_${MODEL_TAG}_whisper_basic_char.jsonl"
 
-"$PYTHON_BIN" -u eval_aishell_lora.py \
+"$PYTHON_BIN" -u -m reproduction.evaluation.eval_aishell_lora \
   --adapter "$ADAPTER" --base "$BASE_MODEL" \
   --from-jsonl "$CV_TEST_MANIFEST" \
   --out "data/paper_eval/common_voice_test_${MODEL_TAG}_whisper_basic_char.jsonl"
 
-"$PYTHON_BIN" -u eval_aishell_lora.py \
+"$PYTHON_BIN" -u -m reproduction.evaluation.eval_aishell_lora \
   --adapter "$ADAPTER" --base "$BASE_MODEL" \
   --from-jsonl "$WENET_NET_MANIFEST" \
   --out "data/paper_eval/wenetspeech_test_net_${MODEL_TAG}_whisper_basic_char.jsonl"
 
-"$PYTHON_BIN" -u eval_aishell_lora.py \
+"$PYTHON_BIN" -u -m reproduction.evaluation.eval_aishell_lora \
   --adapter "$ADAPTER" --base "$BASE_MODEL" \
   --from-jsonl "$WENET_MEETING_MANIFEST" \
   --out "data/paper_eval/wenetspeech_test_meeting_${MODEL_TAG}_whisper_basic_char.jsonl"
 
 if [[ -n "$FLEURS_TEST_MANIFEST" ]]; then
-  "$PYTHON_BIN" -u eval_aishell_lora.py \
+  "$PYTHON_BIN" -u -m reproduction.evaluation.eval_aishell_lora \
     --adapter "$ADAPTER" --base "$BASE_MODEL" \
     --from-jsonl "$FLEURS_TEST_MANIFEST" \
     --out "data/paper_eval/fleurs_test_${MODEL_TAG}_whisper_basic_char.jsonl"
