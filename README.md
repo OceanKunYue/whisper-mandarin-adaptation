@@ -66,6 +66,8 @@ Set `ADAPTER`, `MODEL_TAG`, `AISHELL_WAV_ROOT`, `AISHELL_TRANSCRIPT`, `CV_TEST_M
 
 ## Meeting-level inference
 
+Recompute the three paper comparisons directly from the released edit counts using the [deterministic CPU commands and comparison table](artifacts/README.md#deterministic-recomputation-of-the-three-paper-comparisons). The prediction-based interface below also supports new runs.
+
 The companion implementation uses normalized character edit counts, resamples meetings as clusters, and applies the same draws to each fitted seed pair. Use `--pair` once for a single model pair or once per seed pair for the pooled comparison. Supply a CSV covering exactly the evaluated IDs with columns `id,meeting_id`. Group by actual meetings from the original metadata, including recording date, venue and session, rather than treating each utterance or audio segment as an independent meeting.
 
 ```bash

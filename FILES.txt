@@ -25,6 +25,7 @@ reproduction/analysis/analyze_lora_subspaces.py
 reproduction/analysis/compare_noali_subspaces.py
 reproduction/analysis/meeting_cluster_bootstrap.py
 reproduction/analysis/paired_cer_significance.py
+reproduction/analysis/recompute_meeting_comparisons.py
 reproduction/analysis/summarize_lora_subspaces.py
 reproduction/data_prep/build_a1e_manifest.py
 reproduction/data_prep/build_a3_eval_manifest.py
@@ -51,6 +52,7 @@ reproduction/training/train_lora_knife1.py
 reproduction/training/train_single_stage.py
 requirements.txt
 results/meeting_comparisons.csv
+results/meeting_comparisons_recomputed.csv
 results/table_02.csv
 results/table_03.csv
 results/table_04.csv

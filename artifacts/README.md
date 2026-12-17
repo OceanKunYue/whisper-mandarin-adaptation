@@ -11,3 +11,27 @@
 The fixed-update artifact contains 8,370 utterances and 220,385 reference characters. Summing its edit counts reproduces 12.93% and 18.60% CER for Full and general-only continuation. Audio, transcripts, machine-specific paths, and training state are excluded.
 
 With the reconstructed groups and example seed 42, the fixed-step 20,000-draw interval is approximately [−6.29, −5.08] pp. The manuscript reports [−6.28, −5.08] pp. The original random seed and draw order have not been verified.
+
+## Deterministic recomputation of the three paper comparisons
+
+Run from the repository root with NumPy available:
+
+```bash
+python -m reproduction.analysis.recompute_meeting_comparisons --seed 42 --replicates 20000 > /tmp/meeting_comparisons_recomputed.csv
+diff -u results/meeting_comparisons_recomputed.csv /tmp/meeting_comparisons_recomputed.csv
+```
+
+The recorded run used NumPy 2.3.5, PCG64 seed 42, and 20,000 draws of 197 meetings with replacement. Meeting labels are sorted lexicographically before sampling. All comparisons and all fitted seed pairs use the same index draws. For each draw, CER differences use the sum of reference characters in the sampled meetings. The A1-T mean weights the three fitted pairs equally. The 95% interval uses the linear 2.5th and 97.5th percentiles.
+
+The original manuscript values remain in `results/meeting_comparisons.csv` and `results/table_06.csv`. The new CSV preserves six decimal places. At manuscript precision:
+
+| Comparison | Paper 95% CI (pp) | Recomputed 95% CI (pp) |
+| --- | --- | --- |
+| Fixed Stage 2 update 800 | [−6.28, −5.08] | [−6.29, −5.08] |
+| A1-E minus Full | [+0.43, +1.28] | [+0.43, +1.28] |
+| A1-T minus Full, mean | [−0.84, −0.03] | [−0.83, −0.03] |
+| A1-T minus Full, seed 20260911 | [−1.01, −0.36] | [−1.00, −0.36] |
+| A1-T minus Full, seed 20260921 | [−1.53, −0.25] | [−1.51, −0.26] |
+| A1-T minus Full, seed 20260931 | [−0.30, +0.84] | [−0.30, +0.83] |
+
+The original meeting-level seed and draw order could not be verified in the local archive or the inspected experiment instance. The archived seed 20260917 belongs to the earlier utterance-level analysis.

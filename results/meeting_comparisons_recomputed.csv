@@ -1,0 +1,7 @@
+comparison,A_CER_percent,B_CER_percent,delta_pp,CI_low_pp,CI_high_pp
+Full minus w/o Target at Stage 2 update 800,12.931915,18.600177,-5.668262,-6.289772,-5.081479
+A1-E minus Full,13.771355,12.931915,0.839440,0.429801,1.283426
+"A1-T minus Full, seed 20260911",12.257186,12.931915,-0.674728,-1.001266,-0.355225
+"A1-T minus Full, seed 20260921",12.759489,13.634322,-0.874833,-1.507755,-0.256642
+"A1-T minus Full, seed 20260931",13.193729,12.927377,0.266352,-0.299039,0.834341
+"A1-T minus Full, mean over seed pairs",12.736802,13.164538,-0.427736,-0.826234,-0.034680
