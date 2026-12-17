@@ -8,7 +8,7 @@ Code and experiment artifacts for *Progressive Low-Rank Adaptation of Whisper fo
 - Rerun the training and evaluation workflows with locally prepared manifests and the appropriate model checkpoints.
 - Recompute meeting-cluster intervals from aligned predictions and the original utterance-to-meeting mapping.
 
-The package includes code, experiment settings, and aggregate tables. [Recovered artifacts](artifacts/README.md) include ordered sample IDs, adapter checksums, and fixed-update CER counts. The package also contains reconstructed meeting groups and single-stage edit counts. Exact reruns still depend on obtaining model weights and identifying the original bootstrap seed and draw order. [FILES.txt](FILES.txt) lists every tracked release file.
+The package includes code, experiment settings, and aggregate tables. [Recovered artifacts](artifacts/README.md) include ordered sample IDs, adapter checksums, and fixed-update CER counts. The package also contains reconstructed meeting groups and single-stage edit counts. Exact reruns still depend on identifying the original bootstrap seed and draw order. [FILES.txt](FILES.txt) lists every tracked release file.
 
 ```bash
 python scripts/check_release.py
@@ -93,3 +93,25 @@ python -m reproduction.analysis.meeting_cluster_bootstrap \
 The seed shown is an example. The mapping reconstructed from official metadata is in `artifacts/meeting_groups.csv`. The original bootstrap random seed remains unverified. The expected paper subset has 8,370 utterances, 197 meetings, and 220,385 normalized reference characters. The reported intervals condition on the fitted models.
 
 `reproduction/evaluation/whisper_basic_norm.py` adapts the Whisper normalizer by OpenAI under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party corpora retain their own terms.
+
+
+## Adapter checkpoints
+
+Load each adapter separately with PEFT over [Whisper large-v3-turbo, revision 41f01f3](https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9). For the representative meeting adaptation model, use Full, seed 20260911, Stage 2 update 800. Validate it on the intended workload before replacing an existing production model.
+
+Each archive contains the adapter weights and configuration plus SHA256SUMS. Extract it into a separate directory and run `shasum -a 256 -c SHA256SUMS` there. Seed suffixes denote 20260911, 20260921, and 20260931. Full, no-target, and target-only updates refer to Stage 2. Single-stage updates are cumulative.
+
+| Run | Update | Archive |
+| --- | ---: | --- |
+| full-s11 | 800 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar) |
+| full-s21 | 1000 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s21-step1000.tar) |
+| full-s31 | 800 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s31-step800.tar) |
+| no-target-s11 | 600 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/no-target-s11-step600.tar) |
+| no-target-s11-fixed | 800 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/no-target-s11-fixed-step800.tar) |
+| no-target-s21 | 200 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/no-target-s21-step200.tar) |
+| no-target-s31 | 600 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/no-target-s31-step600.tar) |
+| target-only | 800 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/target-only-step800.tar) |
+| a1e-s11 | 2000 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/a1e-s11-step2000.tar) |
+| a1t-s11 | 4800 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/a1t-s11-step4800.tar) |
+| a1t-s21 | 5200 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/a1t-s21-step5200.tar) |
+| a1t-s31 | 5600 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/a1t-s31-step5600.tar) |
