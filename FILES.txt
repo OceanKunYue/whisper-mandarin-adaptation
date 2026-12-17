@@ -49,6 +49,7 @@ results/table_12.csv
 results/table_13.csv
 results/table_a1.csv
 results/table_a2.csv
+scripts/check_release.py
 scripts/eval_public.sh
 scripts/eval_stress.sh
 scripts/run_h2a.sh
