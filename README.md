@@ -8,7 +8,7 @@ Code and experiment artifacts for *Progressive Low-Rank Adaptation of Whisper fo
 - Rerun the training and evaluation workflows with locally prepared manifests and the appropriate model checkpoints.
 - Recompute meeting-cluster intervals from aligned predictions and the original utterance-to-meeting mapping.
 
-The package includes code, experiment settings, and aggregate tables. [Recovered artifacts](artifacts/README.md) include ordered sample IDs, adapter checksums, and fixed-update CER counts. Exact reruns still depend on the original meeting mapping and seed, model weights, and additional single-stage inputs. [FILES.txt](FILES.txt) lists every tracked release file.
+The package includes code, experiment settings, and aggregate tables. [Recovered artifacts](artifacts/README.md) include ordered sample IDs, adapter checksums, and fixed-update CER counts. The package also contains reconstructed meeting groups and single-stage edit counts. Exact reruns still depend on obtaining model weights and identifying the original bootstrap seed and draw order. [FILES.txt](FILES.txt) lists every tracked release file.
 
 ```bash
 python scripts/check_release.py
@@ -39,7 +39,7 @@ Install FFmpeg, use Python 3.12, and install a PyTorch build compatible with you
 
 Obtain [AISHELL-1](https://www.openslr.org/33/), [Common Voice 26.0 zh-CN](https://commonvoice.mozilla.org/fr/datasets), [AliMeeting](https://www.openslr.org/119/), [WenetSpeech](https://wenet-e2e.github.io/WenetSpeech/), [FLEURS](https://huggingface.co/datasets/google/fleurs), and the CC0 noise subset of the [DNS Challenge](https://github.com/microsoft/DNS-Challenge) from their providers under the respective terms. Use [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) as the base.
 
-Run the preparation scripts with `--help` for local paths and input formats. Generated manifests must point to audio readable on your own machine. Stage 1 uses 60,000 AISHELL-1 and 29,699 Common Voice training entries. The archived AISHELL preparation helper consumes an upstream mixed manifest, and the AliMeeting preparation helper consumes a selection JSON. Official releases provide the source corpora. Ordered selections for the recovered Stage 1 and Stage 2 inputs are listed under `artifacts/selections/`. Single-stage selections and the exact 197-meeting evaluation mapping remain incomplete. The results CSVs are transcriptions of the reported aggregate results.
+Run the preparation scripts with `--help` for local paths and input formats. Generated manifests must point to audio readable on your own machine. Stage 1 uses 60,000 AISHELL-1 and 29,699 Common Voice training entries. The archived AISHELL preparation helper consumes an upstream mixed manifest, and the AliMeeting preparation helper consumes a selection JSON. Official releases provide the source corpora. Ordered selections for the recovered Stage 1 and Stage 2 inputs are listed under `artifacts/selections/`. The recovered A1-E and A1-T training selections and reconstructed meeting groups are included. The results CSVs are transcriptions of the reported aggregate results.
 
 ## Training and evaluation
 
@@ -74,6 +74,6 @@ python -m reproduction.analysis.meeting_cluster_bootstrap \
   --mapping /path/meeting_ids.csv --seed 42 --replicates 20000
 ```
 
-The seed shown is an example. The original archived mapping and bootstrap random seed were unavailable when assembling this release. The expected paper subset has 8,370 utterances, 197 meetings, and 220,385 normalized reference characters. The reported intervals condition on the fitted models.
+The seed shown is an example. The mapping reconstructed from official metadata is in `artifacts/meeting_groups.csv`. The original bootstrap random seed remains unverified. The expected paper subset has 8,370 utterances, 197 meetings, and 220,385 normalized reference characters. The reported intervals condition on the fitted models.
 
 `reproduction/evaluation/whisper_basic_norm.py` adapts the Whisper normalizer by OpenAI under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party corpora retain their own terms.

@@ -4,6 +4,9 @@ README.md
 artifacts/README.md
 artifacts/adapter_checksums.csv
 artifacts/fixed800_utterance_edit_counts.csv
+artifacts/meeting_groups.csv
+artifacts/selections/a1e_train.csv
+artifacts/selections/a1t_train.csv
 artifacts/selections/full_train.csv
 artifacts/selections/general_only_dev.csv
 artifacts/selections/general_only_train.csv
@@ -12,6 +15,8 @@ artifacts/selections/meeting_only_train.csv
 artifacts/selections/stage1_dev.csv
 artifacts/selections/stage1_train.csv
 artifacts/selections/stage2_mixed_dev.csv
+artifacts/single_stage_adapter_checksums.csv
+artifacts/single_stage_meeting_edit_counts.csv
 configs/h2a.txt
 configs/h3a_full.txt
 configs/h3a_noali.txt
