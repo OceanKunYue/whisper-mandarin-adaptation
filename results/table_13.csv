@@ -1,0 +1,7 @@
+Condition,Depth,Linear CKA,Paired cosine,Relative change
+Clean speech,early,0.999997,0.999997,0.00225
+Clean speech,middle,0.999957,0.999990,0.00413
+Clean speech,late,0.999516,0.999357,0.01706
+Meeting speech,early,0.999999,0.999997,0.00243
+Meeting speech,middle,0.999981,0.999988,0.00452
+Meeting speech,late,0.999293,0.997290,0.03129

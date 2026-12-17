@@ -1,0 +1,10 @@
+Metric,Value
+LoRA modules,232
+Stage 1 update norm,12.8779
+Stage 2 increment norm,1.4915
+Stage 2 / Stage 1 norm,11.58%
+Cosine between updates,0.0322
+output-subspace overlap,0.1548
+input-subspace overlap,0.8754
+Stage 1  effective rank,19.31
+Stage 2 increment  effective rank,15.83

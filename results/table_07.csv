@@ -1,0 +1,5 @@
+Model,AISHELL-1,CV,Net,Meeting,Mean
+A1-E,4.63,11.46,12.38,13.77,10.56
+Standard LoRA,4.46,11.08,12.36,14.12,10.51
+Partial decoder tuning,5.00,11.63,12.11,15.44,11.05
+10% AliMeeting,4.17,10.59,11.66,13.79,10.05

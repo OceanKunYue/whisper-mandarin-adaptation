@@ -1,0 +1,5 @@
+Model,Training data,AISHELL-1,Common Voice 26.0 (zh-CN),WenetSpeech (Net),WenetSpeech (Meeting),Four-test mean
+Base-CN,AISHELL-1 + CV,4.12,10.74,11.97,17.71,11.14
+w/o Target,AISHELL-1 + CV,4.11,10.40,12.14,18.33,11.25
+Target-only,AliMeeting,4.55,11.09,11.30,12.31,9.81
+Ours (Full),AISHELL-1 + CV + AliMeeting,4.13,10.70,11.04,12.93,9.70

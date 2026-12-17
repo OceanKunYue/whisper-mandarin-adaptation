@@ -1,0 +1,5 @@
+Model,AISHELL-1,Common Voice 26.0 (zh-CN),WenetSpeech (Net),WenetSpeech (Meeting),General mean,Four-test mean
+Whisper-Turbo,9.21,15.84,13.91,20.46,12.99,14.86
+Base-CN,4.12,10.74,11.97,17.71,8.94,11.14
+w/o Target,4.11,10.40,12.14,18.33,8.88,11.25
+Ours (Full),4.13,10.70,11.04,12.93,8.62,9.70

@@ -1,0 +1,22 @@
+Metric / group,Ours (Full),w/o Target,Difference
+Overall effective rank (joint energy-weighted),15.60,14.70,+0.90
+Stage 1  output-subspace overlap,0.1548,0.1873,−0.0325
+Stage 1  input-subspace overlap,0.8754,0.8656,+0.0098
+Encoder early effective rank,13.10,14.58,−1.48
+Encoder middle effective rank,18.00,19.69,−1.69
+Encoder late effective rank,17.64,16.36,+1.28
+Decoder early effective rank,11.73,5.70,+6.03
+Decoder middle effective rank,14.43,11.77,+2.66
+Decoder late effective rank,12.72,6.31,+6.41
+Decoder early output-subspace overlap,0.2834,0.3869,−0.1035
+Decoder middle output-subspace overlap,0.1920,0.2607,−0.0687
+Decoder late output-subspace overlap,0.1665,0.2523,−0.0858
+Decoder early input-subspace overlap,0.7761,0.7222,+0.0539
+Decoder middle input-subspace overlap,0.8383,0.8239,+0.0144
+Decoder late input-subspace overlap,0.8626,0.8104,+0.0522
+Encoder early output-subspace overlap,0.1983,0.1991,−0.0008
+Encoder middle output-subspace overlap,0.1535,0.1514,+0.0021
+Encoder late output-subspace overlap,0.0911,0.0921,−0.0010
+Encoder early input-subspace overlap,0.8527,0.8702,−0.0175
+Encoder middle input-subspace overlap,0.8916,0.9083,−0.0167
+Encoder late input-subspace overlap,0.9064,0.9128,−0.0064

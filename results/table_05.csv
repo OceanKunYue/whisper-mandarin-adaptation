@@ -1,0 +1,6 @@
+Test set,A1-T,Progressive rsLoRA
+AISHELL-1,4.45 ± 0.14,4.17 ± 0.04
+Common Voice,10.57 ± 0.16,10.73 ± 0.19
+Net,11.46 ± 0.12,11.28 ± 0.24
+Meeting,12.74 ± 0.47,13.16 ± 0.40
+Four-test mean,9.80 ± 0.07,9.84 ± 0.20

@@ -1,0 +1,9 @@
+Depth,Ours (Full),w/o Target,Difference
+Encoder,80.778,69.588,+11.190
+Decoder,19.222,30.412,-11.190
+Encoder early,24.307,19.294,+5.013
+Encoder middle,23.638,18.332,+5.306
+Encoder late,32.833,31.962,+0.871
+Decoder early,3.684,9.444,-5.760
+Decoder middle,4.579,6.329,-1.750
+Decoder late,10.958,14.639,-3.680

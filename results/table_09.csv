@@ -1,0 +1,4 @@
+Language,Metric,Whisper-Turbo,Ours (Full),Absolute change
+English,Corpus WER,4.609,4.563,-0.046
+Japanese,Corpus CER,5.254,4.903,-0.351
+German,Corpus WER,4.360,4.968,+0.608

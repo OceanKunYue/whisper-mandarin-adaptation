@@ -1,0 +1,6 @@
+System,CER (%)
+Whisper-Turbo,16.59
+Base-CN,12.27
+Full (three seeds),8.05 / 8.42 / 7.94
+w/o Target (three runs),12.68 / 13.66 / 12.68
+Target-only,7.65

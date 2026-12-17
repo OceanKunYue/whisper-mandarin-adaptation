@@ -1,0 +1,14 @@
+base_model=openai/whisper-large-v3-turbo
+train_manifest=data/h2/h2_train_aishell60k_cv26.jsonl
+dev_manifest=data/h2/h2_dev_aishell1k_cv1k.jsonl
+epochs=1
+batch_size=2
+eval_batch_size=2
+gradient_accumulation=8
+learning_rate=5e-5
+lora_r=32
+lora_alpha=16
+warmup_ratio=0.05
+lr_scheduler_type=linear
+eval_steps=1000
+seed=20260909
