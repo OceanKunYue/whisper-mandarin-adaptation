@@ -31,7 +31,7 @@ Run the commands from the repository root. Use `python -m reproduction.<category
 | --- | --- | --- |
 | Fixed Stage 2 update 800 | `scripts/run_h3a_full.sh`, `scripts/run_h3a_noali.sh`, then `scripts/eval_public.sh` with the update-800 adapters | `results/meeting_comparisons.csv` |
 | Single-stage mixtures | `reproduction.training.train_single_stage`, then `scripts/eval_public.sh` for each selected adapter | `results/table_a1.csv`, `results/table_a2.csv`, `results/meeting_comparisons.csv` |
-| Meeting-cluster paired inference | `reproduction.analysis.meeting_cluster_bootstrap` | `results/table_06.csv`, `results/meeting_comparisons.csv` |
+| Meeting-cluster paired inference | `reproduction.analysis.meeting_cluster_bootstrap` | [Table 6](results/table_06.csv), [full-precision recomputation](results/meeting_comparisons_recomputed.csv) |
 
 ## Environment and data
 
@@ -51,9 +51,23 @@ bash scripts/run_h3a_full.sh
 bash scripts/run_h3a_noali.sh
 ```
 
-Set `H2_ADAPTER` to the adapter at Stage 1 update 4,000 when running the two Stage 2 launchers. The launchers read arguments directly. The files under `configs/` document settings for reference. Consult Table A.1 for the evaluated checkpoints. Keep the w/o Target update-800 checkpoint for the fixed-update contrast, separately from the representative update-600 checkpoint. Stage 2 candidate mixtures (AISHELL-1 / Common Voice / AliMeeting) are 21,000 / 24,000 / 15,000 for Full, 30,301 / 29,699 / 0 for w/o Target, and 27,000 / 27,000 / 6,000 for the 10% replay comparison. The A1-E cap is 4,800 and its reported checkpoint is 2,000. A1-T has a cap of 6,607 with the selected checkpoints recorded in Table A.1. Use `python -m reproduction.training.train_single_stage --help` and the paper settings for single-stage runs. Some cloud-only assets and the final Standard LoRA launcher have not been recovered in this package.
+Set `H2_ADAPTER` to the adapter at Stage 1 update 4,000 when running the two Stage 2 launchers. The launchers read arguments directly. The files under `configs/` document settings for reference. Consult Table A.1 for the evaluated checkpoints. Keep the w/o Target update-800 checkpoint for the fixed-update contrast, separately from the representative update-600 checkpoint. Stage 2 candidate mixtures (AISHELL-1 / Common Voice / AliMeeting) are 21,000 / 24,000 / 15,000 for Full, 30,301 / 29,699 / 0 for w/o Target, and 27,000 / 27,000 / 6,000 for the 10% replay comparison. The A1-E cap is 4,800 and its reported checkpoint is 2,000. A1-T has a cap of 6,607 with the selected checkpoints recorded in Table A.1. Use `python -m reproduction.training.train_single_stage --help` and the paper settings for single-stage runs. The Standard LoRA settings verified from the original run are given below.
 
 Set `ADAPTER`, `MODEL_TAG`, `AISHELL_WAV_ROOT`, `AISHELL_TRANSCRIPT`, `CV_TEST_MANIFEST`, `WENET_NET_MANIFEST`, and `WENET_MEETING_MANIFEST` to local values, then run `bash scripts/eval_public.sh`.
+
+## Additional baseline and multilingual evaluation
+
+For Standard LoRA (Table 7), use the same Stage 1 and Full Stage 2 manifests as the progressive recipe. Set seed 20260911, an effective batch size of 16, rank 32, alpha 16, dropout 0.05, and 5% warmup. Set `--no-rslora` on the Stage 1 entry point. Train for one epoch with learning rate 5e-5 and evaluate every 1,000 updates. The original run ended at 5,607 and selected update 5,000 by development corpus CER. Pass the exported adapter to `reproduction.training.train_lora_h3` with `--max-steps 1000 --eval-steps 100 --lr 1e-5 --seed 20260911`. Stage 2 selected update 500 by development macro corpus CER. Its exported adapter uses the original conventional LoRA scaling.
+
+For Table 9, prepare separate manifests containing the first 300 test utterances for `en_us`, `ja_jp`, and `de_de`. Run each command for Whisper-Turbo, then repeat with `--adapter /path/to/full-update-800` and a different output filename.
+
+```bash
+python -m reproduction.evaluation.eval_fleurs_english --manifest /path/en_us.jsonl --limit 300 --out data/paper_eval/fleurs_en.jsonl
+python -m reproduction.evaluation.eval_fleurs_multilingual --config ja_jp --manifest /path/ja_jp.jsonl --out data/paper_eval/fleurs_ja.jsonl
+python -m reproduction.evaluation.eval_fleurs_multilingual --config de_de --manifest /path/de_de.jsonl --out data/paper_eval/fleurs_de.jsonl
+```
+
+English WER uses Whisper's EnglishTextNormalizer. German WER and Japanese CER use BasicTextNormalizer, with whitespace removed for Japanese CER.
 
 ## Local input and output formats
 

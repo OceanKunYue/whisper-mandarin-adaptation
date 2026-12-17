@@ -43,7 +43,9 @@ reproduction/data_prep/prepare_wenetspeech_eval.py
 reproduction/evaluation/asr_official_eval.py
 reproduction/evaluation/eval_aishell_lora.py
 reproduction/evaluation/eval_data_utils.py
+reproduction/evaluation/eval_fleurs_english.py
 reproduction/evaluation/eval_fleurs_local.py
+reproduction/evaluation/eval_fleurs_multilingual.py
 reproduction/evaluation/eval_no_speech_prob.py
 reproduction/evaluation/whisper_basic_norm.py
 reproduction/training/train_lora_context_h2.py
@@ -51,6 +53,8 @@ reproduction/training/train_lora_h3.py
 reproduction/training/train_lora_knife1.py
 reproduction/training/train_single_stage.py
 requirements.txt
+results/historical/meeting_comparisons_original.csv
+results/historical/table_06_original.csv
 results/meeting_comparisons.csv
 results/meeting_comparisons_recomputed.csv
 results/table_02.csv

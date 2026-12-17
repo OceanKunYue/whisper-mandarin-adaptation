@@ -23,7 +23,7 @@ diff -u results/meeting_comparisons_recomputed.csv /tmp/meeting_comparisons_reco
 
 The recorded run used NumPy 2.3.5, PCG64 seed 42, and 20,000 draws of 197 meetings with replacement. Meeting labels are sorted lexicographically before sampling. All comparisons and all fitted seed pairs use the same index draws. For each draw, CER differences use the sum of reference characters in the sampled meetings. The A1-T mean weights the three fitted pairs equally. The 95% interval uses the linear 2.5th and 97.5th percentiles.
 
-The original manuscript values remain in `results/meeting_comparisons.csv` and `results/table_06.csv`. The new CSV preserves six decimal places. At manuscript precision:
+The current manuscript values are in `results/meeting_comparisons.csv` and `results/table_06.csv`. The original manuscript values are archived under `results/historical/`. The new CSV preserves six decimal places. At manuscript precision:
 
 | Comparison | Paper 95% CI (pp) | Recomputed 95% CI (pp) |
 | --- | --- | --- |
