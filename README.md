@@ -1,63 +1,134 @@
-# Mandarin meeting adaptation with Whisper
+<p align="center">
+  <img src="assets/whisper-mandarin.png" width="100%" alt="OceanKunYue · Whisper Mandarin · Progressive rsLoRA for meeting speech">
+</p>
 
-Code and experiment artifacts for *Progressive Low-Rank Adaptation of Whisper for Mandarin Meeting Speech: Recognition and Representation Analysis*.
+<p align="center">
+  <a href="./README.md">English</a>　·　<a href="./README.zh-CN.md">简体中文</a>
+</p>
+<p align="center">
+  <a href="requirements.txt"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-235da6?style=flat-square"></a>
+  <a href="https://huggingface.co/openai/whisper-large-v3-turbo"><img alt="Whisper large-v3-turbo" src="https://img.shields.io/badge/Whisper-large--v3--turbo-007e9e?style=flat-square"></a>
+  <a href="reproduction/training/"><img alt="PEFT rsLoRA" src="https://img.shields.io/badge/PEFT-rsLoRA-235da6?style=flat-square"></a>
+  <a href="https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/tag/paper-adapters-v1"><img alt="12 adapters" src="https://img.shields.io/badge/Adapters-12-007e9e?style=flat-square"></a>
+</p>
 
-## What you can reproduce
+# Whisper for Mandarin meetings
 
-- Inspect the reported aggregate results in [results/](results/) and run the CPU release check below.
-- Rerun the training and evaluation workflows with locally prepared manifests and the appropriate model checkpoints.
-- Recompute meeting-cluster intervals from aligned predictions and the original utterance-to-meeting mapping.
+How much does meeting audio help when the training budget stays fixed? At Stage 2 update 800, replacing a quarter of the general Mandarin mixture with AliMeeting reduced WenetSpeech Meeting character error rate (CER) from **18.60% to 12.93%**.
 
-The package includes code, experiment settings, and aggregate tables. [Recovered artifacts](artifacts/README.md) include ordered sample IDs, adapter checksums, and fixed-update CER counts. The package also contains reconstructed meeting groups and single-stage edit counts. Exact reruns still depend on identifying the original bootstrap seed and draw order. [FILES.txt](FILES.txt) lists every tracked release file.
+This repository accompanies *Progressive Low-Rank Adaptation of Whisper for Mandarin Meeting Speech: Recognition and Representation Analysis*.
+
+[**Download Full · step 800**](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar)　·　[Verify on CPU](#verify)　·　[Train](#train)　·　[All adapters](#adapters)　·　[Result tables](results/)
+
+## Which adapter should I try?
+
+Start with **Full** for mixed workloads. It had the lowest four-test mean among the four systems in [Table 2](results/table_02.csv). If you only transcribe meetings, also test **Target-only**. It scored 0.62 percentage points better on Meeting, with higher error rates on the other three tests.
+
+| CER ↓ | AISHELL-1 | Common Voice zh-CN | WenetSpeech Net | WenetSpeech Meeting | Mean |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Base-CN | 4.12% | 10.74% | 11.97% | 17.71% | 11.14% |
+| w/o Target | **4.11%** | **10.40%** | 12.14% | 18.33% | 11.25% |
+| Target-only | 4.55% | 11.09% | 11.30% | **12.31%** | 9.81% |
+| Full | 4.13% | 10.70% | **11.04%** | 12.93% | **9.70%** |
+
+> Why two scores for w/o Target? Table 2 uses its selected checkpoint at step 600 (18.33%). The [fixed-step comparison](results/meeting_comparisons.csv) uses step 800 for both models. Full minus w/o Target is **−5.67 percentage points** (95% meeting-cluster CI [−6.29, −5.08]).
+
+Does progressive training always win? Across [three seed pairs](results/table_06.csv), single-stage A1-T averaged 0.43 points lower Meeting CER than Full. The direction reversed for one pair. See [per-test means](results/table_05.csv) and [individual runs](results/table_a2.csv).
+
+<a id="verify"></a>
+## Verify the results on CPU
+
+Use Python 3.12. The first check needs only the standard library. It verifies six checkpoint selections and the three-seed summaries without downloading audio or weights.
 
 ```bash
+git clone https://github.com/OceanKunYue/whisper-mandarin-adaptation.git
+cd whisper-mandarin-adaptation
+python3.12 -m venv .venv
+source .venv/bin/activate
 python scripts/check_release.py
 ```
 
-## Contents
+To reproduce the [six-decimal CSV](results/meeting_comparisons_recomputed.csv), use the recorded NumPy version in this isolated environment. Use a separate environment for training.
 
-| Location | Contents |
+```bash
+python -m pip install numpy==2.3.5
+python -m reproduction.analysis.recompute_meeting_comparisons --seed 42 --replicates 20000 > recomputed.csv
+diff -u results/meeting_comparisons_recomputed.csv recomputed.csv
+```
+
+Each draw samples 197 meetings with replacement. All pairs share the draws across 8,370 utterances and 220,385 normalized reference characters. Seed 42 reproduces the released recomputation. The original draw order and seed remain unknown. See [artifact provenance](artifacts/README.md).
+
+## How the model learns
+
+1. **General Mandarin** · Train a rank-stabilized LoRA adapter on 60,000 AISHELL-1 and 29,699 Common Voice samples.
+2. **Meeting adaptation** · Continue from Stage 1 update 4,000. Each candidate pool below contains 60,000 entries. Compare models at matched steps or use the [selected checkpoints](results/table_a1.csv).
+
+| Stage 2 | AISHELL-1 | Common Voice | AliMeeting |
+| --- | ---: | ---: | ---: |
+| Full | 21,000 | 24,000 | 15,000 |
+| w/o Target | 30,301 | 29,699 | 0 |
+| 10% AliMeeting | 27,000 | 27,000 | 6,000 |
+
+## Tools and dependencies
+
+| Task | Tools |
 | --- | --- |
-| `reproduction/data_prep/` | Corpus preparation and mixture construction |
-| `reproduction/training/` | General adaptation, progressive continuation, single-stage and partial-decoder training |
-| `reproduction/evaluation/` | Decoding, normalization, CER and robustness scoring |
-| `reproduction/analysis/` | Meeting-cluster statistics, low-rank updates and activation diagnostics |
-| `scripts/`, `configs/` | Shell launchers and experiment settings |
-| `results/` | Manuscript Tables 2–13 and A.1–A.2 as CSV, plus the three headline paired comparisons |
+| Training and decoding | Python 3.12 · PyTorch 2.5.1 (paper) · CUDA · Transformers 4.57.6 · Accelerate 1.12.0 |
+| Adapters and weights | PEFT 0.20.0 · rsLoRA · LoRA · Safetensors |
+| Data and audio | Hugging Face Datasets · ijson · FFmpeg · pydub |
+| Scoring and analysis | openai-whisper · NumPy · CER / WER · meeting-cluster bootstrap · linear CKA |
 
-Run the commands from the repository root. Use `python -m reproduction.<category>.<module> --help` for module options.
+<a id="train"></a>
+## Train and evaluate
 
-| Paper comparison | Entry points | Reported values |
-| --- | --- | --- |
-| Fixed Stage 2 update 800 | `scripts/run_h3a_full.sh`, `scripts/run_h3a_noali.sh`, then `scripts/eval_public.sh` with the update-800 adapters | `results/meeting_comparisons.csv` |
-| Single-stage mixtures | `reproduction.training.train_single_stage`, then `scripts/eval_public.sh` for each selected adapter | `results/table_a1.csv`, `results/table_a2.csv`, `results/meeting_comparisons.csv` |
-| Meeting-cluster paired inference | `reproduction.analysis.meeting_cluster_bootstrap` | [Table 6](results/table_06.csv), [full-precision recomputation](results/meeting_comparisons_recomputed.csv) |
+Install FFmpeg. From the repository root, create a fresh environment and install a CUDA-compatible PyTorch build before installing [dependencies](requirements.txt).
 
-## Environment and data
+```bash
+python3.12 -m venv .train
+source .train/bin/activate
+# Install PyTorch for your CUDA version here.
+python -m pip install -r requirements.txt
+```
 
-Install FFmpeg, use Python 3.12, and install a PyTorch build compatible with your GPU. The manuscript reports PyTorch 2.5.1 for the original experiments. Then run `python -m pip install -r requirements.txt`. Training and normal GPU evaluation require CUDA. The bootstrap script can run on CPU.
+Obtain the corpora under their respective terms · [AISHELL-1](https://www.openslr.org/33/), [Common Voice 26.0 zh-CN](https://commonvoice.mozilla.org/fr/datasets), [AliMeeting](https://www.openslr.org/119/), [WenetSpeech](https://wenet-e2e.github.io/WenetSpeech/), [FLEURS](https://huggingface.co/datasets/google/fleurs) · CC0 · [DNS Challenge](https://github.com/microsoft/DNS-Challenge)
 
-Obtain [AISHELL-1](https://www.openslr.org/33/), [Common Voice 26.0 zh-CN](https://commonvoice.mozilla.org/fr/datasets), [AliMeeting](https://www.openslr.org/119/), [WenetSpeech](https://wenet-e2e.github.io/WenetSpeech/), [FLEURS](https://huggingface.co/datasets/google/fleurs), and the CC0 noise subset of the [DNS Challenge](https://github.com/microsoft/DNS-Challenge) from their providers under the respective terms. Use [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) as the base.
+Use [preparation scripts](reproduction/data_prep/) with `--help`. The AISHELL helper expects an upstream mixed manifest and the AliMeeting helper expects a selection JSON. [Ordered IDs](artifacts/selections/) identify the samples. Supply local audio paths in JSONL, one record per line.
 
-Run the preparation scripts with `--help` for local paths and input formats. Generated manifests must point to audio readable on your own machine. Stage 1 uses 60,000 AISHELL-1 and 29,699 Common Voice training entries. The archived AISHELL preparation helper consumes an upstream mixed manifest, and the AliMeeting preparation helper consumes a selection JSON. Official releases provide the source corpora. Ordered selections for the recovered Stage 1 and Stage 2 inputs are listed under `artifacts/selections/`. The recovered A1-E and A1-T training selections and reconstructed meeting groups are included. The results CSVs are transcriptions of the reported aggregate results.
+```json
+{"id":"meeting-001-0001","wav":"/data/meeting-001-0001.wav","text":"我们开始今天的会议"}
+```
 
-## Training and evaluation
-
-From the repository root, after placing the prepared manifests at the paths in `configs/` (or setting the overrides in each launcher):
+Check paths in the [launchers](scripts/). They read environment variables and command arguments directly. [Configs](configs/) document the settings. Replace the example path with the exported Stage 1 adapter.
 
 ```bash
 bash scripts/run_h2a.sh
+export H2_ADAPTER=/path/to/stage1-step4000/adapter
 bash scripts/run_h3a_full.sh
 bash scripts/run_h3a_noali.sh
 ```
 
-Set `H2_ADAPTER` to the adapter at Stage 1 update 4,000 when running the two Stage 2 launchers. The launchers read arguments directly. The files under `configs/` document settings for reference. Consult Table A.1 for the evaluated checkpoints. Keep the w/o Target update-800 checkpoint for the fixed-update contrast, separately from the representative update-600 checkpoint. Stage 2 candidate mixtures (AISHELL-1 / Common Voice / AliMeeting) are 21,000 / 24,000 / 15,000 for Full, 30,301 / 29,699 / 0 for w/o Target, and 27,000 / 27,000 / 6,000 for the 10% replay comparison. The A1-E cap is 4,800 and its reported checkpoint is 2,000. A1-T has a cap of 6,607 with the selected checkpoints recorded in Table A.1. Use `python -m reproduction.training.train_single_stage --help` and the paper settings for single-stage runs. The Standard LoRA settings verified from the original run are given below.
+For public evaluation, set the following paths. Predictions are written to `data/paper_eval/`.
 
-Set `ADAPTER`, `MODEL_TAG`, `AISHELL_WAV_ROOT`, `AISHELL_TRANSCRIPT`, `CV_TEST_MANIFEST`, `WENET_NET_MANIFEST`, and `WENET_MEETING_MANIFEST` to local values, then run `bash scripts/eval_public.sh`.
+```bash
+export ADAPTER=/path/to/full-step800/adapter MODEL_TAG=full-s11
+export AISHELL_WAV_ROOT=/data/aishell/wav AISHELL_TRANSCRIPT=/data/aishell/transcript.txt
+export CV_TEST_MANIFEST=/data/cv-test.jsonl
+export WENET_NET_MANIFEST=/data/net.jsonl
+export WENET_MEETING_MANIFEST=/data/meeting.jsonl
+bash scripts/eval_public.sh
+```
 
-## Additional baseline and multilingual evaluation
+<details>
+<summary><b>Single-stage and standard LoRA baselines</b></summary>
+
+A1-E cap is 4,800 and its reported checkpoint is 2,000. A1-T has a cap of 6,607 with the selected checkpoints recorded in Table A.1. Use `python -m reproduction.training.train_single_stage --help` and the paper settings for single-stage runs.
 
 For Standard LoRA (Table 7), use the same Stage 1 and Full Stage 2 manifests as the progressive recipe. Set seed 20260911, an effective batch size of 16, rank 32, alpha 16, dropout 0.05, and 5% warmup. Set `--no-rslora` on the Stage 1 entry point. Train for one epoch with learning rate 5e-5 and evaluate every 1,000 updates. The original run ended at 5,607 and selected update 5,000 by development corpus CER. Pass the exported adapter to `reproduction.training.train_lora_h3` with `--max-steps 1000 --eval-steps 100 --lr 1e-5 --seed 20260911`. Stage 2 selected update 500 by development macro corpus CER. Its exported adapter uses the original conventional LoRA scaling.
+
+</details>
+
+<details>
+<summary><b>FLEURS · English, Japanese and German</b></summary>
 
 For Table 9, prepare separate manifests containing the first 300 test utterances for `en_us`, `ja_jp`, and `de_de`. Run each command for Whisper-Turbo, then repeat with `--adapter /path/to/full-update-800` and a different output filename.
 
@@ -69,20 +140,12 @@ python -m reproduction.evaluation.eval_fleurs_multilingual --config de_de --mani
 
 English WER uses Whisper's EnglishTextNormalizer. German WER and Japanese CER use BasicTextNormalizer, with whitespace removed for Japanese CER.
 
-## Local input and output formats
+</details>
 
-| Input or output | Format |
-| --- | --- |
-| Audio manifest | JSON Lines with an utterance `id`, local audio path (`wav`), and reference `text`. Keep manifests local. |
-| Evaluation predictions | JSON Lines with the utterance `id`, reference text, and prediction `hyp`. The public evaluation launcher writes files under `data/paper_eval/`. |
-| Meeting map for bootstrap | CSV with header `id,meeting_id` and one row for every evaluated utterance. |
-| Reported results | UTF-8 CSV files copied from the manuscript tables. Differences in `meeting_comparisons.csv` are signed percentage points, system A minus system B. |
+<details>
+<summary><b>Compare your own predictions</b></summary>
 
-## Meeting-level inference
-
-Recompute the three paper comparisons directly from the released edit counts using the [deterministic CPU commands and comparison table](artifacts/README.md#deterministic-recomputation-of-the-three-paper-comparisons). The prediction-based interface below also supports new runs.
-
-The companion implementation uses normalized character edit counts, resamples meetings as clusters, and applies the same draws to each fitted seed pair. Use `--pair` once for a single model pair or once per seed pair for the pooled comparison. Supply a CSV covering exactly the evaluated IDs with columns `id,meeting_id`. Group by actual meetings from the original metadata, including recording date, venue and session, rather than treating each utterance or audio segment as an independent meeting.
+Align JSONL predictions by `id` with reference `text` and hypothesis `hyp`. Supply an `id,meeting_id` CSV covering exactly those IDs. Group by date, venue and session. Repeat `--pair` for each fitted seed pair. Intervals condition on the fitted models.
 
 ```bash
 python -m reproduction.analysis.meeting_cluster_bootstrap \
@@ -90,16 +153,27 @@ python -m reproduction.analysis.meeting_cluster_bootstrap \
   --mapping /path/meeting_ids.csv --seed 42 --replicates 20000
 ```
 
-The seed shown is an example. The mapping reconstructed from official metadata is in `artifacts/meeting_groups.csv`. The original bootstrap random seed remains unverified. The expected paper subset has 8,370 utterances, 197 meetings, and 220,385 normalized reference characters. The reported intervals condition on the fitted models.
+</details>
 
-`reproduction/evaluation/whisper_basic_norm.py` adapts the Whisper normalizer by OpenAI under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party corpora retain their own terms.
+## Explore the experiments
 
+- [Noise and robustness](results/table_08.csv) · [FLEURS](results/table_09.csv) · [Evaluation scripts](reproduction/evaluation/)
+- [LoRA subspaces](reproduction/analysis/analyze_lora_subspaces.py) · [Activation similarity](reproduction/analysis/analyze_activation_cka.py) · [Linear CKA](results/table_13.csv)
+- [Sample IDs and edit counts](artifacts/README.md) · [Release inventory](FILES.txt)
 
+<a id="adapters"></a>
 ## Adapter checkpoints
 
-Load each adapter separately with PEFT over [Whisper large-v3-turbo, revision 41f01f3](https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9). For the representative meeting adaptation model, use Full, seed 20260911, Stage 2 update 800. Validate it on the intended workload before replacing an existing production model.
+Load one adapter at a time with PEFT on [Whisper large-v3-turbo · 41f01f3](https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9). Extract each archive separately and run the following command next to its checksum file. Validate on your own recordings before deployment.
 
-Each archive contains the adapter weights and configuration plus SHA256SUMS. Extract it into a separate directory and run `shasum -a 256 -c SHA256SUMS` there. Seed suffixes denote 20260911, 20260921, and 20260931. Full, no-target, and target-only updates refer to Stage 2. Single-stage updates are cumulative.
+```bash
+shasum -a 256 -c SHA256SUMS
+```
+
+<details>
+<summary><b>All 12 adapters · paper-adapters-v1</b></summary>
+
+Seed suffixes denote 20260911, 20260921 and 20260931. Single-stage steps are cumulative. Other steps refer to Stage 2.
 
 | Run | Update | Archive |
 | --- | ---: | --- |
@@ -115,3 +189,7 @@ Each archive contains the adapter weights and configuration plus SHA256SUMS. Ext
 | a1t-s11 | 4800 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/a1t-s11-step4800.tar) |
 | a1t-s21 | 5200 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/a1t-s21-step5200.tar) |
 | a1t-s31 | 5600 | [Download](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/a1t-s31-step5600.tar) |
+
+</details>
+
+The [normalizer](reproduction/evaluation/whisper_basic_norm.py) adapts OpenAI Whisper code under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party datasets retain their own terms.
