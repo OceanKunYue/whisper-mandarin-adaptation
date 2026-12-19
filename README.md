@@ -42,7 +42,7 @@ The following chart uses the [Open ASR Leaderboard v1.16.1](https://huggingface.
 
 ### Deployment trade-offs
 
-Click any preview to open its interactive chart. All three horizontal axes show AISHELL-1 CER from the leaderboard comparison. The dashed lines show the frontier among the eligible leaderboard points used in each plot.
+Click any preview to open its interactive chart. All three horizontal axes show AISHELL-1 CER from the leaderboard comparison.
 
 #### CER vs inference speed
 
