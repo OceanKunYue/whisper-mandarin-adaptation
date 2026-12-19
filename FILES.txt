@@ -1,6 +1,7 @@
 .gitignore
 FILES.txt
 README.md
+README.zh-CN.md
 artifacts/README.md
 artifacts/adapter_checksums.csv
 artifacts/fixed800_utterance_edit_counts.csv
@@ -17,6 +18,15 @@ artifacts/selections/stage1_train.csv
 artifacts/selections/stage2_mixed_dev.csv
 artifacts/single_stage_adapter_checksums.csv
 artifacts/single_stage_meeting_edit_counts.csv
+assets/whisper-mandarin.png
+assets/whisper-mandarin.svg
+benchmarks/open_asr_v1.16.1/benchmark_whisper.py
+benchmarks/open_asr_v1.16.1/mandarin_cer.pdf
+benchmarks/open_asr_v1.16.1/mandarin_cer.png
+benchmarks/open_asr_v1.16.1/mandarin_comparison.csv
+benchmarks/open_asr_v1.16.1/mandarin_official_reference_rescore.csv
+benchmarks/open_asr_v1.16.1/plot_mandarin.py
+benchmarks/open_asr_v1.16.1/rescore_mandarin.py
 configs/h2a.txt
 configs/h3a_full.txt
 configs/h3a_noali.txt

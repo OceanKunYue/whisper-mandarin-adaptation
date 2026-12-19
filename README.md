@@ -193,3 +193,30 @@ Seed suffixes denote 20260911, 20260921 and 20260931. Single-stage steps are cum
 </details>
 
 The [normalizer](reproduction/evaluation/whisper_basic_norm.py) adapts OpenAI Whisper code under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party datasets retain their own terms.
+
+## External Mandarin benchmark
+
+![Mandarin CER on the Open ASR Leaderboard test sets](benchmarks/open_asr_v1.16.1/mandarin_cer.png)
+
+Full is the Stage 2 update-800 adapter (seed 20260911). We matched saved
+hypotheses to all 7,176 AISHELL-1 and 945 FLEURS Mandarin items by utterance ID.
+We scored the matched hypotheses against the benchmark references using the
+benchmark Mandarin normalizer (code revision
+`37ec1733e82b225635537b793dcd4b0c6463b870`). The Mandarin test files were from
+dataset revision `fe1a37252229ee76ae742d62657bd13be1671ad3`. The two-test mean
+weights both tests equally.
+
+Full is our evaluation. Reference model results are from the
+[Open ASR Leaderboard v1.16.1](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard?version=1.16.1)
+and reflect separately executed inference configurations. The figure shows
+four selected reference models. The [full comparison table](benchmarks/open_asr_v1.16.1/mandarin_comparison.csv)
+and [rescore counts](benchmarks/open_asr_v1.16.1/mandarin_official_reference_rescore.csv)
+record the numeric results.
+
+To regenerate the figure, run
+`python benchmarks/open_asr_v1.16.1/plot_mandarin.py benchmarks/open_asr_v1.16.1`.
+To rescore saved hypotheses, put the pinned Open ASR evaluation repository on
+`PYTHONPATH`, install PyArrow, regex, RapidFuzz, OpenCC and WeText, then run
+`python benchmarks/open_asr_v1.16.1/rescore_mandarin.py DATASET TEST_PARQUET PREDICTIONS_JSONL`.
+The prediction input has `id` and `hyp` fields, with an optional `text` field for
+checking the historical references.

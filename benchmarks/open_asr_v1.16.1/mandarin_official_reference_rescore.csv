@@ -1,0 +1,3 @@
+dataset,matched_utterances,reference_chars,edits,cer_percent,normalized_reference_matches
+aishell1,7176,104765,4315,4.118741946260679,7175
+fleurs,945,34527,1934,5.6014133866249605,830
