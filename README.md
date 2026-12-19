@@ -43,6 +43,12 @@ mkdir -p weights/full-step800
 curl -fL https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar -o weights/full-step800.tar
 tar -xf weights/full-step800.tar -C weights/full-step800
 (cd weights/full-step800 && shasum -a 256 -c SHA256SUMS)
+python scripts/transcribe.py examples/mandarin_meeting.wav --adapter weights/full-step800 --output meeting-example.txt
+```
+
+The command above uses the bundled [synthetic Mandarin meeting sample](examples/README.md) and saves the transcript to `meeting-example.txt`. To transcribe your own recording, replace the input path:
+
+```bash
 python scripts/transcribe.py "/path/to/meeting.mp3" --adapter weights/full-step800 --output meeting.txt
 ```
 

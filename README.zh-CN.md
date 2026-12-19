@@ -43,6 +43,12 @@ mkdir -p weights/full-step800
 curl -fL https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar -o weights/full-step800.tar
 tar -xf weights/full-step800.tar -C weights/full-step800
 (cd weights/full-step800 && shasum -a 256 -c SHA256SUMS)
+python scripts/transcribe.py examples/mandarin_meeting.wav --adapter weights/full-step800 --output meeting-example.txt
+```
+
+上面的命令使用仓库自带的[合成普通话会议示例](examples/README.md)，结果保存到 `meeting-example.txt`。转写自己的录音时，换成实际文件路径：
+
+```bash
 python scripts/transcribe.py "/path/to/meeting.mp3" --adapter weights/full-step800 --output meeting.txt
 ```
 

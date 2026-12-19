@@ -49,6 +49,7 @@ docs/02_cer_vs_speed.html
 docs/03_cer_vs_size.html
 docs/04_cer_vs_parameters.html
 docs/index.html
+examples/README.md
 reproduction/analysis/analyze_activation_cka.py
 reproduction/analysis/analyze_lora_subspaces.py
 reproduction/analysis/compare_noali_subspaces.py
