@@ -18,7 +18,47 @@
 
 本仓库提供以下研究的代码、适配器和实验记录 *Progressive Low-Rank Adaptation of Whisper for Mandarin Meeting Speech: Recognition and Representation Analysis*.
 
-[**下载 Full · 第 800 步**](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar)　·　[CPU 验证](#verify)　·　[训练](#train)　·　[全部适配器](#adapters)　·　[全部结果](results/)
+[**下载 Full · 第 800 步**](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar)　·　[CPU 统计复核](#verify)　·　[训练](#train)　·　[全部适配器](#adapters)　·　[全部结果](results/)
+
+## 普通话评测
+
+### 通用普通话与会议识别
+
+![AISHELL-1 和 WenetSpeech Meeting 的字符错误率](benchmarks/mandarin_meeting_comparison/mandarin_meeting.png)
+
+七个模型使用同一批 **7,176 条 AISHELL-1** 和 **8,370 条 WenetSpeech Meeting** 音频、相同的参考文本和 CER 计算规则。评分采用 Whisper BasicTextNormalizer，去除空白后计算整套语料的字符错误率。Full 是第二阶段第 800 步的适配器（种子 20260911）。与原始 Turbo 相比，Full 在 AISHELL-1 的 CER 从 **9.21% 降至 4.13%**，在 WenetSpeech Meeting 从 **20.46% 降至 12.93%**。对照中的若干中文专用模型取得了更低的 CER。
+
+[矢量 PDF](benchmarks/mandarin_meeting_comparison/mandarin_meeting.pdf) · [分数与编辑次数](benchmarks/mandarin_meeting_comparison/cer.csv) · [Kimi-Audio 和 Hy ASR 公开成绩](benchmarks/mandarin_meeting_comparison/published_mandarin_scores.md)
+
+### AISHELL-1 公开榜单快照
+
+![AISHELL-1 字符错误率榜单，Full 已高亮](benchmarks/aishell1/01_aishell1_ranking.png)
+
+[Open ASR Leaderboard v1.16.1](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard?version=1.16.1) 提供外部参照。使用榜单参考文本和中文归一化规则重算已有预测后，Full 的 CER 为 **4.12%**。上面的同口径双面板采用论文自己的评分流程。
+
+[矢量 PDF](benchmarks/aishell1/01_aishell1_ranking.pdf) · [榜单数据](benchmarks/aishell1/aishell1_only.csv)
+
+### 部署取舍
+
+点击预览图可打开交互页面。三张图的横轴均为公开榜单对照中的 AISHELL-1 CER。虚线表示各图符合绘制条件的榜单模型中，准确率与相应指标的 Pareto 前沿。
+
+#### CER 与推理速度
+
+在同一张 RTX 4090、batch size 8 下，原始 Turbo 达到 **143.77 RTFx**，加载未合并 Full 适配器后达到 **75.69 RTFx**，生成吞吐下降 **47.35%**。RTFx 表示每秒生成时间处理多少秒音频。计时排除了特征提取和预热。其他点来自公开榜单，硬件和计时口径可能不同。 [同卡测速数据](benchmarks/aishell1/paired_aishell_speed.json)
+
+[![CER 与推理速度](benchmarks/aishell1/aishell1_pareto_speed.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/02_cer_vs_speed.html)
+
+#### CER 与权重体积
+
+Full 的部署权重约 **1.73 GB**，其中独立适配器约 **111.5 MB**。原始 Turbo 约 **1.62 GB**。这些数值表示权重文件占用的磁盘空间。
+
+[![CER 与权重体积](benchmarks/aishell1/aishell1_pareto_size.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/03_cer_vs_size.html)
+
+#### CER 与参数量
+
+Full 约有 **8.37 亿**参数，其中适配器约 **2,785 万**，比冻结的 Turbo 底座增加约 **3.4%**。其他模型采用榜单公布的参数量。
+
+[![CER 与参数量](benchmarks/aishell1/aishell1_pareto_params.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/04_cer_vs_parameters.html)
 
 ## 如何选择适配器？
 
@@ -36,7 +76,7 @@
 渐进训练是否总占优？在[三组配对种子](results/table_06.csv)中，单阶段 A1-T 的会议 CER 平均比 Full 低 0.43 个百分点，其中一组的结果方向相反。详见[分测试集均值](results/table_05.csv)和[各次运行结果](results/table_a2.csv)。
 
 <a id="verify"></a>
-## 用 CPU 验证结果
+## 在 CPU 上重算已报告的统计结果
 
 使用 Python 3.12。第一项检查只依赖标准库，核对六个检查点及三个种子的汇总值，无需下载音频或模型。
 

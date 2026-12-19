@@ -18,7 +18,7 @@ How much does meeting audio help when the training budget stays fixed? At Stage 
 
 This repository accompanies *Progressive Low-Rank Adaptation of Whisper for Mandarin Meeting Speech: Recognition and Representation Analysis*.
 
-[**Download Full · step 800**](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar)　·　[Verify on CPU](#verify)　·　[Train](#train)　·　[All adapters](#adapters)　·　[Result tables](results/)
+[**Download Full · step 800**](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar)　·　[Recompute statistics on CPU](#verify)　·　[Train](#train)　·　[All adapters](#adapters)　·　[Result tables](results/)
 
 ## Mandarin evaluation
 
@@ -78,7 +78,7 @@ Start with **Full** for mixed workloads. It had the lowest four-test mean among 
 Does progressive training always win? Across [three seed pairs](results/table_06.csv), single-stage A1-T averaged 0.43 points lower Meeting CER than Full. The direction reversed for one pair. See [per-test means](results/table_05.csv) and [individual runs](results/table_a2.csv).
 
 <a id="verify"></a>
-## Verify the results on CPU
+## Recompute reported statistics on CPU
 
 Use Python 3.12. The first check needs only the standard library. It verifies six checkpoint selections and the three-seed summaries without downloading audio or weights.
 
