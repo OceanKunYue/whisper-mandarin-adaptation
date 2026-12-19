@@ -1,0 +1,32 @@
+model,aishell1_cer_pct,source
+modulate/multilingual,0.58,Open ASR v1.16.1
+sprag/symphony,1.02,Open ASR v1.16.1
+Qwen/Qwen3-ASR-1.7B-hf,1.51,Open ASR v1.16.1
+microsoft/azure-speech-09-2026,1.7,Open ASR v1.16.1
+yoob/yoob-asr-pro-v1,1.7,Open ASR v1.16.1
+nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B,1.8,Open ASR v1.16.1
+nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8,1.82,Open ASR v1.16.1
+Qwen/Qwen3-ASR-0.6B-hf,2.09,Open ASR v1.16.1
+speechmatics/enhanced,2.31,Open ASR v1.16.1
+OpenMOSS-Team/MOSS-Transcribe-Diarize,2.59,Open ASR v1.16.1
+assemblyai/universal-3-5-pro,2.77,Open ASR v1.16.1
+openai/gpt-transcribe,2.93,Open ASR v1.16.1
+reson8/rumble-2,4.02,Open ASR v1.16.1
+Whisper Turbo + Full (ours),4.118741946260679,Self-evaluation
+CohereLabs/cohere-transcribe-03-2026,4.12,Open ASR v1.16.1
+soniox/stt-async-v5,4.21,Open ASR v1.16.1
+openai/whisper-large-v3,5.4,Open ASR v1.16.1
+microsoft/VibeVoice-ASR-HF,5.58,Open ASR v1.16.1
+facebook/omniASR-LLM-7B-v2,5.86,Open ASR v1.16.1
+openai/whisper-large-v3-turbo,6.15,Open ASR v1.16.1
+meta/muse-voice-transcribe,6.4,Open ASR v1.16.1
+facebook/omniASR-LLM-3B-v2,6.67,Open ASR v1.16.1
+facebook/omniASR-LLM-1B-v2,6.81,Open ASR v1.16.1
+Reson8/Rumble-2-Flash,7.31,Open ASR v1.16.1
+facebook/omniASR-LLM-300M-v2,7.41,Open ASR v1.16.1
+facebook/omniASR-CTC-3B-v2,11.95,Open ASR v1.16.1
+facebook/omniASR-CTC-7B-v2,12.22,Open ASR v1.16.1
+mistralai/Voxtral-Mini-4B-Realtime-2602,14.19,Open ASR v1.16.1
+facebook/omniASR-CTC-1B-v2,15.36,Open ASR v1.16.1
+nvidia/nemotron-3.5-asr-streaming-0.6b,18.62,Open ASR v1.16.1
+facebook/omniASR-CTC-300M-v2,19.46,Open ASR v1.16.1

@@ -1,0 +1,18 @@
+{
+  "turbo": {
+    "dataset": "aishell1",
+    "n": 7176,
+    "audio_seconds": 36108.91893749997,
+    "generation_seconds": 251.16442407667637,
+    "rtfx": 143.76605711673764
+  },
+  "full": {
+    "dataset": "aishell1",
+    "n": 7176,
+    "audio_seconds": 36108.91893749997,
+    "generation_seconds": 477.04844043031335,
+    "rtfx": 75.69235297138492
+  },
+  "throughput_decrease_pct": 47.350331163410196,
+  "generation_time_increase_pct": 89.93471793787097
+}

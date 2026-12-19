@@ -220,3 +220,17 @@ To rescore saved hypotheses, put the pinned Open ASR evaluation repository on
 `python benchmarks/open_asr_v1.16.1/rescore_mandarin.py DATASET TEST_PARQUET PREDICTIONS_JSONL`.
 The prediction input has `id` and `hyp` fields, with an optional `text` field for
 checking the historical references.
+
+## AISHELL-1 leaderboard and deployment trade-offs
+
+![AISHELL-1 character error rates with Full highlighted](benchmarks/aishell1/01_aishell1_ranking.png)
+
+[Vector PDF](benchmarks/aishell1/01_aishell1_ranking.pdf) ·
+[Ranking data](benchmarks/aishell1/aishell1_only.csv) ·
+[Download the three interactive charts](https://raw.githubusercontent.com/OceanKunYue/whisper-mandarin-adaptation/main/benchmarks/aishell1/interactive.html)
+
+Open the downloaded HTML in a browser to hover over model points, zoom, and export plots. It contains CER versus inference speed, checkpoint size, and parameter count. Competitor CER values come from the [Open ASR Leaderboard v1.16.1](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard?version=1.16.1). Full's **4.12% AISHELL-1 CER** is a local evaluation using the benchmark references and Mandarin normalization. The published Turbo score of **6.15%** serves as external context.
+
+In our shared paper evaluation, Full reduced CER from **9.21% to 4.13%** on AISHELL-1 and from **20.46% to 12.93%** on WenetSpeech Meeting relative to the original Turbo. The update-800 adapter adds **111.5 MB** and **27.85 million parameters** to the same frozen base. The original multilingual base remains available as a separate deployment option.
+
+On the same RTX 4090, with batch size 8 and all 7,176 AISHELL-1 utterances, Turbo achieved **143.77 RTFx** and Turbo with the unmerged Full adapter achieved **75.69 RTFx**. This is **47.35% lower generation throughput** for Full. Timing covers the generation stage, including input transfer to the GPU, with warm-up excluded. Other speed points use leaderboard metadata and may reflect different hardware and timing conventions. The dashed frontier uses leaderboard entries. [Paired timing data](benchmarks/aishell1/paired_aishell_speed.json)
