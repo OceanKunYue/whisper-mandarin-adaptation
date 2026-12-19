@@ -14,11 +14,19 @@
 
 # 用 Whisper 识别普通话会议语音
 
-训练步数相同，加入会议语音能带来多少提升？第二阶段同样训练到第 800 步，使用含 25% AliMeeting 的混合数据后，WenetSpeech Meeting 上的字错误率（CER）从 **18.60% 降至 12.93%**。
+训练步数相同，加入会议语音能带来多少提升？第二阶段同样训练到第 800 步，使用含 25% AliMeeting 的混合数据，相比纯通用语料继续训练，WenetSpeech Meeting 上的字错误率（CER）从 **18.60% 降至 12.93%**。
 
 本仓库提供以下研究的代码、适配器和实验记录 *Progressive Low-Rank Adaptation of Whisper for Mandarin Meeting Speech: Recognition and Representation Analysis*.
 
 [**下载 Full · 第 800 步**](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar)　·　[CPU 统计复核](#verify)　·　[训练](#train)　·　[全部适配器](#adapters)　·　[全部结果](results/)
+
+## 从这里开始
+
+| 目标 | 入口 | 所需资源 |
+| --- | --- | --- |
+| 试用会议识别模型 | [下载并校验 Full 第 800 步适配器](#adapters) | Whisper large-v3-turbo 底座和推理环境 |
+| 核对论文的会议级统计 | [在 CPU 上重算](#verify) | Python 与仓库内的编辑次数和会议映射 |
+| 从音频重新训练或评测 | [训练与评测](#train) | 语料访问权限、本地清单和 CUDA 环境 |
 
 ## 普通话评测
 
@@ -73,7 +81,7 @@ Full 约有 **8.37 亿**参数，其中适配器约 **2,785 万**，比冻结的
 
 > 为什么 w/o Target 有两个分数？表 2 用的是选中的第 600 步（18.33%）。[固定步数对照](results/meeting_comparisons.csv)统一使用第 800 步。Full 减去 w/o Target 为 **−5.67 个百分点**，按会议重采样的 95% 置信区间为 [−6.29, −5.08]。
 
-渐进训练是否总占优？在[三组配对种子](results/table_06.csv)中，单阶段 A1-T 的会议 CER 平均比 Full 低 0.43 个百分点，其中一组的结果方向相反。详见[分测试集均值](results/table_05.csv)和[各次运行结果](results/table_a2.csv)。
+渐进训练是否总占优？在[三组配对种子](results/table_06.csv)中，单阶段 A1-T 的会议 CER 相对 Full 的平均配对差值为 **−0.43 个百分点**，95% 置信区间为 **[−0.83, −0.03]**，以这三对已训练模型为条件，其中一组的差值方向相反。详见[分测试集均值](results/table_05.csv)和[各次运行结果](results/table_a2.csv)。
 
 <a id="verify"></a>
 ## 在 CPU 上重算已报告的统计结果
@@ -232,4 +240,4 @@ s11、s21、s31 分别对应 20260911、20260921、20260931。单阶段实验使
 
 </details>
 
-[文本归一化模块](reproduction/evaluation/whisper_basic_norm.py) 改编自 OpenAI Whisper，遵循[上游 MIT 许可](https://github.com/openai/whisper/blob/main/LICENSE)。第三方数据集遵循各自的使用条款。
+[文本归一化模块](reproduction/evaluation/whisper_basic_norm.py) 改编自 OpenAI Whisper，遵循[上游 MIT 许可](https://github.com/openai/whisper/blob/main/LICENSE)。第三方数据集遵循各自的使用条款。原始音频、参考转录和逐条解码文本不随仓库分发。可公开的样本 ID、会议分组和编辑次数见[复现资产说明](artifacts/README.md)。

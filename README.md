@@ -14,11 +14,19 @@
 
 # Whisper for Mandarin meetings
 
-How much does meeting audio help when the training budget stays fixed? At Stage 2 update 800, replacing a quarter of the general Mandarin mixture with AliMeeting reduced WenetSpeech Meeting character error rate (CER) from **18.60% to 12.93%**.
+How much does meeting audio help when the training budget stays fixed? At Stage 2 update 800, the mixture containing 25% AliMeeting reduced WenetSpeech Meeting character error rate (CER) from **18.60% to 12.93%** relative to general-only continuation.
 
 This repository accompanies *Progressive Low-Rank Adaptation of Whisper for Mandarin Meeting Speech: Recognition and Representation Analysis*.
 
 [**Download Full · step 800**](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar)　·　[Recompute statistics on CPU](#verify)　·　[Train](#train)　·　[All adapters](#adapters)　·　[Result tables](results/)
+
+## Start here
+
+| Goal | Where to start | Requirements |
+| --- | --- | --- |
+| Try the meeting recognizer | [Download and verify the Full update-800 adapter](#adapters) | Whisper large-v3-turbo and an inference environment |
+| Check the reported meeting-level statistics | [Recompute on CPU](#verify) | Python and the released edit counts and meeting mapping |
+| Retrain or evaluate from audio | [Train and evaluate](#train) | Corpus access, local manifests, and a CUDA environment |
 
 ## Mandarin evaluation
 
@@ -75,7 +83,7 @@ Start with **Full** for mixed workloads. It had the lowest four-test mean among 
 
 > Why two scores for w/o Target? Table 2 uses its selected checkpoint at step 600 (18.33%). The [fixed-step comparison](results/meeting_comparisons.csv) uses step 800 for both models. Full minus w/o Target is **−5.67 percentage points** (95% meeting-cluster CI [−6.29, −5.08]).
 
-Does progressive training always win? Across [three seed pairs](results/table_06.csv), single-stage A1-T averaged 0.43 points lower Meeting CER than Full. The direction reversed for one pair. See [per-test means](results/table_05.csv) and [individual runs](results/table_a2.csv).
+Does progressive training always win? Across [three seed pairs](results/table_06.csv), the mean Meeting CER difference (A1-T minus Full) was **−0.43 percentage points** (95% meeting-cluster CI **[−0.83, −0.03]**, conditional on these fitted pairs). The direction reversed for one pair. See [per-test means](results/table_05.csv) and [individual runs](results/table_a2.csv).
 
 <a id="verify"></a>
 ## Recompute reported statistics on CPU
@@ -165,7 +173,7 @@ bash scripts/eval_public.sh
 
 A1-E cap is 4,800 and its reported checkpoint is 2,000. A1-T has a cap of 6,607 with the selected checkpoints recorded in Table A.1. Use `python -m reproduction.training.train_single_stage --help` and the paper settings for single-stage runs.
 
-For Standard LoRA (Table 7), use the same Stage 1 and Full Stage 2 manifests as the progressive recipe. Set seed 20260911, an effective batch size of 16, rank 32, alpha 16, dropout 0.05, and 5% warmup. Set `--no-rslora` on the Stage 1 entry point. Train for one epoch with learning rate 5e-5 and evaluate every 1,000 updates. The original run ended at 5,607 and selected update 5,000 by development corpus CER. Pass the exported adapter to `reproduction.training.train_lora_h3` with `--max-steps 1000 --eval-steps 100 --lr 1e-5 --seed 20260911`. Stage 2 selected update 500 by development macro corpus CER. Its exported adapter uses the original conventional LoRA scaling.
+For Standard LoRA ([Table 7](results/table_07.csv)), use the same Stage 1 and Full Stage 2 manifests as the progressive recipe. Set seed 20260911, an effective batch size of 16, rank 32, alpha 16, dropout 0.05, and 5% warmup. Set `--no-rslora` on the Stage 1 entry point. Train for one epoch with learning rate 5e-5 and evaluate every 1,000 updates. The original run ended at 5,607 and selected update 5,000 by development corpus CER. Pass the exported adapter to `reproduction.training.train_lora_h3` with `--max-steps 1000 --eval-steps 100 --lr 1e-5 --seed 20260911`. Stage 2 selected update 500 by development macro corpus CER. Its exported adapter uses the original conventional LoRA scaling.
 
 </details>
 
@@ -234,4 +242,4 @@ Seed suffixes denote 20260911, 20260921 and 20260931. Single-stage steps are cum
 
 </details>
 
-The [normalizer](reproduction/evaluation/whisper_basic_norm.py) adapts OpenAI Whisper code under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party datasets retain their own terms.
+The [normalizer](reproduction/evaluation/whisper_basic_norm.py) adapts OpenAI Whisper code under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party datasets retain their own terms. Obtain source audio and transcripts from the dataset providers. The repository shares eligible sample IDs, meeting groups and edit counts. See the [artifact inventory](artifacts/README.md) for availability.
