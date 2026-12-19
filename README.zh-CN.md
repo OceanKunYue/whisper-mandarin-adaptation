@@ -50,12 +50,6 @@
 
 点击预览图可打开交互页面。三张图的横轴均为公开榜单对照中的 AISHELL-1 CER。
 
-#### CER 与推理速度
-
-在同一张 RTX 4090、batch size 8 下，原始 Turbo 达到 **143.77 RTFx**，加载未合并 Full 适配器后达到 **75.69 RTFx**，生成吞吐下降 **47.35%**。RTFx 表示每秒生成时间处理多少秒音频。计时排除了特征提取和预热。其他点来自公开榜单，硬件和计时口径可能不同。 [同卡测速数据](benchmarks/aishell1/paired_aishell_speed.json)
-
-[![CER 与推理速度](benchmarks/aishell1/aishell1_pareto_speed.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/02_cer_vs_speed.html)
-
 #### CER 与权重体积
 
 Full 的部署权重约 **1.73 GB**，其中独立适配器约 **111.5 MB**。原始 Turbo 约 **1.62 GB**。这些数值表示权重文件占用的磁盘空间。

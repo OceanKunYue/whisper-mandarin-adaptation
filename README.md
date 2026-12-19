@@ -52,12 +52,6 @@ The following chart uses the [Open ASR Leaderboard v1.16.1](https://huggingface.
 
 Click any preview to open its interactive chart. All three horizontal axes show AISHELL-1 CER from the leaderboard comparison.
 
-#### CER vs inference speed
-
-In the paired RTX 4090 run (batch size 8), original Turbo reached **143.77 RTFx** and Full with its unmerged adapter reached **75.69 RTFx**, a **47.35% reduction in generation throughput**. RTFx means seconds of audio processed per second of generation time. The timing excludes feature extraction and warm-up. Other points come from the leaderboard and may use different hardware or timing protocols. [Paired timing data](benchmarks/aishell1/paired_aishell_speed.json)
-
-[![CER vs inference speed](benchmarks/aishell1/aishell1_pareto_speed.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/02_cer_vs_speed.html)
-
 #### CER vs checkpoint size
 
 Full requires about **1.73 GB** of weights, including the **111.5 MB** adapter, compared with about **1.62 GB** for Turbo. These figures describe weight files on disk.
