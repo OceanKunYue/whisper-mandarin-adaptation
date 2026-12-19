@@ -1,0 +1,13 @@
+source,model,aishell1_pct,wenetspeech_meeting_pct,reported_metric
+Kimi-Audio Evalkit,Qwen2-Audio-base,1.52,8.40,WER (source label)
+Kimi-Audio Evalkit,Baichuan-base,1.93,13.28,WER (source label)
+Kimi-Audio Evalkit,StepAudio-chat,2.14,10.83,WER (source label)
+Kimi-Audio Evalkit,Qwen2.5-Omni,1.13,7.71,WER (source label)
+Kimi-Audio Evalkit,Kimi-Audio,0.60,6.28,WER (source label)
+Hy ASR 3.0 Table 1,Qwen3 ASR Flash,2.12,6.16,CER
+Hy ASR 3.0 Table 1,FunASR Flash,1.01,3.62,CER
+Hy ASR 3.0 Table 1,Doubao ASR 2.0,1.90,4.54,CER
+Hy ASR 3.0 Table 1,Seed 2.0 Lite,2.03,4.23,CER
+Hy ASR 3.0 Table 1,StepAudio 3 ASR Max,1.40,8.52,CER
+Hy ASR 3.0 Table 1,Hy ASR 3.0 Preview,1.21,4.31,CER
+Hy ASR 3.0 Table 1,Hy ASR 3.0,1.37,4.16,CER

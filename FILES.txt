@@ -28,6 +28,12 @@ benchmarks/aishell1/aishell1_pareto_size.png
 benchmarks/aishell1/aishell1_pareto_speed.png
 benchmarks/aishell1/interactive.html
 benchmarks/aishell1/paired_aishell_speed.json
+benchmarks/mandarin_meeting_comparison/cer.csv
+benchmarks/mandarin_meeting_comparison/mandarin_meeting.pdf
+benchmarks/mandarin_meeting_comparison/mandarin_meeting.png
+benchmarks/mandarin_meeting_comparison/plot_comparison.py
+benchmarks/mandarin_meeting_comparison/published_mandarin_scores.csv
+benchmarks/mandarin_meeting_comparison/published_mandarin_scores.md
 benchmarks/open_asr_v1.16.1/benchmark_whisper.py
 benchmarks/open_asr_v1.16.1/mandarin_cer.pdf
 benchmarks/open_asr_v1.16.1/mandarin_cer.png

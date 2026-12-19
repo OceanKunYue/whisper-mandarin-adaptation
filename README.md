@@ -20,6 +20,48 @@ This repository accompanies *Progressive Low-Rank Adaptation of Whisper for Mand
 
 [**Download Full · step 800**](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar)　·　[Verify on CPU](#verify)　·　[Train](#train)　·　[All adapters](#adapters)　·　[Result tables](results/)
 
+## Mandarin evaluation
+
+### General Mandarin and meeting recognition
+
+![CER on AISHELL-1 and WenetSpeech Meeting](benchmarks/mandarin_meeting_comparison/mandarin_meeting.png)
+
+All seven models were scored on the same **7,176 AISHELL-1** and **8,370 WenetSpeech Meeting** utterances using the same references, Whisper BasicTextNormalizer, whitespace removal and corpus CER. Full is the Stage 2 update-800 adapter (seed 20260911). Compared with original Turbo, Full reduced CER from **9.21% to 4.13%** on AISHELL-1 and from **20.46% to 12.93%** on WenetSpeech Meeting. Several specialized Mandarin recognizers achieved lower CER in this comparison.
+
+[Vector PDF](benchmarks/mandarin_meeting_comparison/mandarin_meeting.pdf) · [Scores and edit counts](benchmarks/mandarin_meeting_comparison/cer.csv) · [Published results from Kimi-Audio and Hy ASR](benchmarks/mandarin_meeting_comparison/published_mandarin_scores.md)
+
+### AISHELL-1 leaderboard snapshot
+
+The following chart uses the [Open ASR Leaderboard v1.16.1](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard?version=1.16.1) as external context. Full scored **4.12%** when our saved hypotheses were rescored with the benchmark references and Mandarin normalizer. The same-protocol scores above use the paper's scoring pipeline.
+
+![AISHELL-1 character error rates with Full highlighted](benchmarks/aishell1/01_aishell1_ranking.png)
+
+[Vector PDF](benchmarks/aishell1/01_aishell1_ranking.pdf) ·
+[Ranking data](benchmarks/aishell1/aishell1_only.csv).
+
+
+### Deployment trade-offs
+
+Click any preview to open its interactive chart. All three horizontal axes show AISHELL-1 CER from the leaderboard comparison. The dashed lines show the frontier among the eligible leaderboard points used in each plot.
+
+#### CER vs inference speed
+
+In the paired RTX 4090 run (batch size 8), original Turbo reached **143.77 RTFx** and Full with its unmerged adapter reached **75.69 RTFx**, a **47.35% reduction in generation throughput**. RTFx means seconds of audio processed per second of generation time. The timing excludes feature extraction and warm-up. Other points come from the leaderboard and may use different hardware or timing protocols. [Paired timing data](benchmarks/aishell1/paired_aishell_speed.json)
+
+[![CER vs inference speed](benchmarks/aishell1/aishell1_pareto_speed.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/02_cer_vs_speed.html)
+
+#### CER vs checkpoint size
+
+Full requires about **1.73 GB** of weights, including the **111.5 MB** adapter, compared with about **1.62 GB** for Turbo. These figures describe weight files on disk.
+
+[![CER vs checkpoint size](benchmarks/aishell1/aishell1_pareto_size.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/03_cer_vs_size.html)
+
+#### CER vs parameter count
+
+Full has **836.73 million** parameters, including **27.85 million** adapter parameters, an increase of about **3.4%** over the frozen Turbo base. Other model sizes use the leaderboard metadata.
+
+[![CER vs parameter count](benchmarks/aishell1/aishell1_pareto_params.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/04_cer_vs_parameters.html)
+
 ## Which adapter should I try?
 
 Start with **Full** for mixed workloads. It had the lowest four-test mean among the four systems in [Table 2](results/table_02.csv). If you only transcribe meetings, also test **Target-only**. It scored 0.62 percentage points better on Meeting, with higher error rates on the other three tests.
@@ -193,60 +235,3 @@ Seed suffixes denote 20260911, 20260921 and 20260931. Single-stage steps are cum
 </details>
 
 The [normalizer](reproduction/evaluation/whisper_basic_norm.py) adapts OpenAI Whisper code under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party datasets retain their own terms.
-
-## External Mandarin benchmark
-
-![Mandarin CER on the Open ASR Leaderboard test sets](benchmarks/open_asr_v1.16.1/mandarin_cer.png)
-
-Full is the Stage 2 update-800 adapter (seed 20260911). We matched saved
-hypotheses to all 7,176 AISHELL-1 and 945 FLEURS Mandarin items by utterance ID.
-We scored the matched hypotheses against the benchmark references using the
-benchmark Mandarin normalizer (code revision
-`37ec1733e82b225635537b793dcd4b0c6463b870`). The Mandarin test files were from
-dataset revision `fe1a37252229ee76ae742d62657bd13be1671ad3`. The two-test mean
-weights both tests equally.
-
-Full is our evaluation. Reference model results are from the
-[Open ASR Leaderboard v1.16.1](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard?version=1.16.1)
-and reflect separately executed inference configurations. The figure shows
-four selected reference models. The [full comparison table](benchmarks/open_asr_v1.16.1/mandarin_comparison.csv)
-and [rescore counts](benchmarks/open_asr_v1.16.1/mandarin_official_reference_rescore.csv)
-record the numeric results.
-
-To regenerate the figure, run
-`python benchmarks/open_asr_v1.16.1/plot_mandarin.py benchmarks/open_asr_v1.16.1`.
-To rescore saved hypotheses, put the pinned Open ASR evaluation repository on
-`PYTHONPATH`, install PyArrow, regex, RapidFuzz, OpenCC and WeText, then run
-`python benchmarks/open_asr_v1.16.1/rescore_mandarin.py DATASET TEST_PARQUET PREDICTIONS_JSONL`.
-The prediction input has `id` and `hyp` fields, with an optional `text` field for
-checking the historical references.
-
-## AISHELL-1 leaderboard and deployment trade-offs
-
-![AISHELL-1 character error rates with Full highlighted](benchmarks/aishell1/01_aishell1_ranking.png)
-
-[Vector PDF](benchmarks/aishell1/01_aishell1_ranking.pdf) ·
-[Ranking data](benchmarks/aishell1/aishell1_only.csv) ·
-[Download the three interactive charts](https://raw.githubusercontent.com/OceanKunYue/whisper-mandarin-adaptation/main/benchmarks/aishell1/interactive.html)
-
-Open the downloaded HTML in a browser to hover over model points, zoom, and export plots. It contains CER versus inference speed, checkpoint size, and parameter count. Competitor CER values come from the [Open ASR Leaderboard v1.16.1](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard?version=1.16.1). Full's **4.12% AISHELL-1 CER** is a local evaluation using the benchmark references and Mandarin normalization. The published Turbo score of **6.15%** serves as external context.
-
-In our shared paper evaluation, Full reduced CER from **9.21% to 4.13%** on AISHELL-1 and from **20.46% to 12.93%** on WenetSpeech Meeting relative to the original Turbo. The update-800 adapter adds **111.5 MB** and **27.85 million parameters** to the same frozen base. The original multilingual base remains available as a separate deployment option.
-
-On the same RTX 4090, with batch size 8 and all 7,176 AISHELL-1 utterances, Turbo achieved **143.77 RTFx** and Turbo with the unmerged Full adapter achieved **75.69 RTFx**. This is **47.35% lower generation throughput** for Full. Timing covers the generation stage, including input transfer to the GPU, with warm-up excluded. Other speed points use leaderboard metadata and may reflect different hardware and timing conventions. The dashed frontier uses leaderboard entries. [Paired timing data](benchmarks/aishell1/paired_aishell_speed.json)
-
-### Interactive trade-off charts
-
-Click a preview to open the interactive chart.
-
-**CER vs inference speed**
-
-[![CER vs inference speed](benchmarks/aishell1/aishell1_pareto_speed.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/02_cer_vs_speed.html)
-
-**CER vs checkpoint size**
-
-[![CER vs checkpoint size](benchmarks/aishell1/aishell1_pareto_size.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/03_cer_vs_size.html)
-
-**CER vs parameter count**
-
-[![CER vs parameter count](benchmarks/aishell1/aishell1_pareto_params.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/04_cer_vs_parameters.html)
