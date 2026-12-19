@@ -234,3 +234,19 @@ Open the downloaded HTML in a browser to hover over model points, zoom, and expo
 In our shared paper evaluation, Full reduced CER from **9.21% to 4.13%** on AISHELL-1 and from **20.46% to 12.93%** on WenetSpeech Meeting relative to the original Turbo. The update-800 adapter adds **111.5 MB** and **27.85 million parameters** to the same frozen base. The original multilingual base remains available as a separate deployment option.
 
 On the same RTX 4090, with batch size 8 and all 7,176 AISHELL-1 utterances, Turbo achieved **143.77 RTFx** and Turbo with the unmerged Full adapter achieved **75.69 RTFx**. This is **47.35% lower generation throughput** for Full. Timing covers the generation stage, including input transfer to the GPU, with warm-up excluded. Other speed points use leaderboard metadata and may reflect different hardware and timing conventions. The dashed frontier uses leaderboard entries. [Paired timing data](benchmarks/aishell1/paired_aishell_speed.json)
+
+### Interactive trade-off charts
+
+Click a preview to open the interactive chart.
+
+**CER vs inference speed**
+
+[![CER vs inference speed](benchmarks/aishell1/aishell1_pareto_speed.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/02_cer_vs_speed.html)
+
+**CER vs checkpoint size**
+
+[![CER vs checkpoint size](benchmarks/aishell1/aishell1_pareto_size.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/03_cer_vs_size.html)
+
+**CER vs parameter count**
+
+[![CER vs parameter count](benchmarks/aishell1/aishell1_pareto_params.png)](https://oceankunyue.github.io/whisper-mandarin-adaptation/04_cer_vs_parameters.html)

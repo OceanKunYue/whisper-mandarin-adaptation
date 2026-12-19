@@ -23,6 +23,9 @@ assets/whisper-mandarin.svg
 benchmarks/aishell1/01_aishell1_ranking.pdf
 benchmarks/aishell1/01_aishell1_ranking.png
 benchmarks/aishell1/aishell1_only.csv
+benchmarks/aishell1/aishell1_pareto_params.png
+benchmarks/aishell1/aishell1_pareto_size.png
+benchmarks/aishell1/aishell1_pareto_speed.png
 benchmarks/aishell1/interactive.html
 benchmarks/aishell1/paired_aishell_speed.json
 benchmarks/open_asr_v1.16.1/benchmark_whisper.py
@@ -35,6 +38,11 @@ benchmarks/open_asr_v1.16.1/rescore_mandarin.py
 configs/h2a.txt
 configs/h3a_full.txt
 configs/h3a_noali.txt
+docs/.nojekyll
+docs/02_cer_vs_speed.html
+docs/03_cer_vs_size.html
+docs/04_cer_vs_parameters.html
+docs/index.html
 reproduction/analysis/analyze_activation_cka.py
 reproduction/analysis/analyze_lora_subspaces.py
 reproduction/analysis/compare_noali_subspaces.py
