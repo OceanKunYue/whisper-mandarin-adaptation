@@ -24,9 +24,29 @@
 
 | 目标 | 入口 | 所需资源 |
 | --- | --- | --- |
-| 试用会议识别模型 | [下载并校验 Full 第 800 步适配器](#adapters) | Whisper large-v3-turbo 底座和推理环境 |
+| 试用会议识别模型 | [用自己的会议录音快速试用](#quickstart) | Whisper large-v3-turbo 底座和推理环境 |
 | 核对论文的会议级统计 | [在 CPU 上重算](#verify) | Python 与仓库内的编辑次数和会议映射 |
 | 从音频重新训练或评测 | [训练与评测](#train) | 语料访问权限、本地清单和 CUDA 环境 |
+
+<a id="quickstart"></a>
+## 用自己的会议录音快速试用
+
+先安装 FFmpeg（macOS 可用 `brew install ffmpeg`，Ubuntu 可用 `sudo apt install ffmpeg`）。将示例路径换成自己的录音。
+
+```bash
+git clone https://github.com/OceanKunYue/whisper-mandarin-adaptation.git
+cd whisper-mandarin-adaptation
+python3.12 -m venv .inference
+source .inference/bin/activate
+python -m pip install torch transformers==4.57.6 peft==0.20.0 numpy soundfile
+mkdir -p weights/full-step800
+curl -fL https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar -o weights/full-step800.tar
+tar -xf weights/full-step800.tar -C weights/full-step800
+(cd weights/full-step800 && shasum -a 256 -c SHA256SUMS)
+python scripts/transcribe.py "/path/to/meeting.mp3" --adapter weights/full-step800 --output meeting.txt
+```
+
+首次运行会下载固定版本的 Whisper 底座。脚本将长录音按 30 秒分段，打印文本并写入 UTF-8 文件。检测到 CUDA 时用 GPU，否则用 CPU。若底座已下载，传入 `--base /path/to/local-model`。
 
 ## 普通话评测
 

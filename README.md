@@ -24,9 +24,29 @@ This repository accompanies *Progressive Low-Rank Adaptation of Whisper for Mand
 
 | Goal | Where to start | Requirements |
 | --- | --- | --- |
-| Try the meeting recognizer | [Download and verify the Full update-800 adapter](#adapters) | Whisper large-v3-turbo and an inference environment |
+| Try the meeting recognizer | [Transcribe your own recording](#quickstart) | Whisper large-v3-turbo and an inference environment |
 | Check the reported meeting-level statistics | [Recompute on CPU](#verify) | Python and the released edit counts and meeting mapping |
 | Retrain or evaluate from audio | [Train and evaluate](#train) | Corpus access, local manifests, and a CUDA environment |
+
+<a id="quickstart"></a>
+## Transcribe your own meeting recording
+
+Install FFmpeg first (`brew install ffmpeg` on macOS or `sudo apt install ffmpeg` on Ubuntu). Replace the example path with your recording.
+
+```bash
+git clone https://github.com/OceanKunYue/whisper-mandarin-adaptation.git
+cd whisper-mandarin-adaptation
+python3.12 -m venv .inference
+source .inference/bin/activate
+python -m pip install torch transformers==4.57.6 peft==0.20.0 numpy soundfile
+mkdir -p weights/full-step800
+curl -fL https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar -o weights/full-step800.tar
+tar -xf weights/full-step800.tar -C weights/full-step800
+(cd weights/full-step800 && shasum -a 256 -c SHA256SUMS)
+python scripts/transcribe.py "/path/to/meeting.mp3" --adapter weights/full-step800 --output meeting.txt
+```
+
+The first run downloads the pinned Whisper base. The script processes long audio in 30-second chunks, prints the transcript, and saves UTF-8 text. It uses CUDA when available and CPU otherwise. Use `--base /path/to/local-model` for a previously downloaded base.
 
 ## Mandarin evaluation
 

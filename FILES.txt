@@ -107,3 +107,4 @@ scripts/run_h2a.sh
 scripts/run_h3a_full.sh
 scripts/run_h3a_noali.sh
 scripts/run_partial_decoder.sh
+scripts/transcribe.py
