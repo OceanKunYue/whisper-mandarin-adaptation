@@ -264,4 +264,20 @@ Seed suffixes denote 20260911, 20260921 and 20260931. Single-stage steps are cum
 
 </details>
 
+## 📜 License
+
+This project is licensed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE).
+
+This project is intended for academic research,
+education, and non-commercial use.
+
+Commercial use requires prior written permission
+from OceanKunYue, except as permitted by the license.
+
+If you use this project in your research,
+please cite our paper.
+
+Third-party components retain their original licenses.
+
 The [normalizer](reproduction/evaluation/whisper_basic_norm.py) adapts OpenAI Whisper code under the [upstream MIT license](https://github.com/openai/whisper/blob/main/LICENSE). Third-party datasets retain their own terms. Obtain source audio and transcripts from the dataset providers. The repository shares eligible sample IDs, meeting groups and edit counts. See the [artifact inventory](artifacts/README.md) for availability.
