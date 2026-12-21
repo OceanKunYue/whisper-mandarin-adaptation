@@ -46,6 +46,8 @@ tar -xf weights/full-step800.tar -C weights/full-step800
 python scripts/transcribe.py examples/mandarin_meeting.wav --adapter weights/full-step800 --output meeting-example.txt
 ```
 
+### Try the sample with our fine-tuned Full model
+
 The command above uses the bundled [two-voice synthetic Mandarin meeting WAV](examples/mandarin_meeting.wav) ([script and test output](examples/README.md)) and saves the transcript to `meeting-example.txt`. To transcribe your own recording, replace the input path:
 
 ```bash

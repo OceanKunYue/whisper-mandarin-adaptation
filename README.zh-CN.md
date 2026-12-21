@@ -46,6 +46,8 @@ tar -xf weights/full-step800.tar -C weights/full-step800
 python scripts/transcribe.py examples/mandarin_meeting.wav --adapter weights/full-step800 --output meeting-example.txt
 ```
 
+### 用我们微调的 Full 模型试跑示例音频
+
 上面的命令使用仓库自带的[双人合成普通话会议示例 WAV](examples/mandarin_meeting.wav)（[台词与实测输出](examples/README.md)），结果保存到 `meeting-example.txt`。转写自己的录音时，换成实际文件路径：
 
 ```bash
