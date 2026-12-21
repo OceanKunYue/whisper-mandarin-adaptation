@@ -29,7 +29,7 @@ This repository accompanies *Progressive Low-Rank Adaptation of Whisper for Mand
 | Retrain or evaluate from audio | [Train and evaluate](#train) | Corpus access, local manifests, and a CUDA environment |
 
 <a id="quickstart"></a>
-## Transcribe your own meeting recording
+## Transcribe your own meeting recording with our fine-tuned Full adapter (Stage 2, step 800)
 
 Install FFmpeg first (`brew install ffmpeg` on macOS or `sudo apt install ffmpeg` on Ubuntu). Replace the example path with your recording.
 
@@ -43,11 +43,6 @@ mkdir -p weights/full-step800
 curl -fL https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/full-s11-step800.tar -o weights/full-step800.tar
 tar -xf weights/full-step800.tar -C weights/full-step800
 (cd weights/full-step800 && shasum -a 256 -c SHA256SUMS)
-```
-
-### Try the sample with our Full adapter (Stage 2, step 800)
-
-```bash
 python scripts/transcribe.py examples/mandarin_meeting.wav --adapter weights/full-step800 --output meeting-example.txt
 ```
 
