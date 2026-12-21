@@ -261,5 +261,17 @@ s11、s21、s31 分别对应 20260911、20260921、20260931。单阶段实验使
 | a1t-s31 | 5600 | [下载](https://github.com/OceanKunYue/whisper-mandarin-adaptation/releases/download/paper-adapters-v1/a1t-s31-step5600.tar) |
 
 </details>
+## 📜 许可协议
+
+本项目采用 [PolyForm Noncommercial 1.0.0](LICENSE) 许可协议。
+
+本项目旨在支持学术研究、教育及非商业用途。
+
+除协议明确允许的情形外，未经 OceanKunYue 事先书面授权，
+禁止将本项目用于商业用途。
+
+如果您在学术研究中使用本项目，请引用我们的论文。
+
+第三方组件保留其原始许可协议。
 
 [文本归一化模块](reproduction/evaluation/whisper_basic_norm.py) 改编自 OpenAI Whisper，遵循[上游 MIT 许可](https://github.com/openai/whisper/blob/main/LICENSE)。第三方数据集遵循各自的使用条款。原始音频、参考转录和逐条解码文本不随仓库分发。可公开的样本 ID、会议分组和编辑次数见[复现资产说明](artifacts/README.md)。
