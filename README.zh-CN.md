@@ -29,7 +29,9 @@
 | 从音频重新训练或评测 | [训练与评测](#train) | 语料访问权限、本地清单和 CUDA 环境 |
 
 <a id="quickstart"></a>
-## 用自己的会议录音快速试用我们微调的 Full 适配器（第二阶段第 800 步）
+## 用我们微调后的 Whisper 模型转写自己的会议录音
+
+此示例使用 Whisper large-v3-turbo 底座和我们在第二阶段第 800 步保存的 Full 适配器。
 
 先安装 FFmpeg（macOS 可用 `brew install ffmpeg`，Ubuntu 可用 `sudo apt install ffmpeg`）。将示例路径换成自己的录音。
 

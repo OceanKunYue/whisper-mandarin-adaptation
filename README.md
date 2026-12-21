@@ -29,7 +29,9 @@ This repository accompanies *Progressive Low-Rank Adaptation of Whisper for Mand
 | Retrain or evaluate from audio | [Train and evaluate](#train) | Corpus access, local manifests, and a CUDA environment |
 
 <a id="quickstart"></a>
-## Transcribe your own meeting recording with our fine-tuned Full adapter (Stage 2, step 800)
+## Transcribe your own meeting recording with our fine-tuned Whisper model
+
+This example uses the Whisper large-v3-turbo backbone with our Full adapter from Stage 2, step 800.
 
 Install FFmpeg first (`brew install ffmpeg` on macOS or `sudo apt install ffmpeg` on Ubuntu). Replace the example path with your recording.
 
