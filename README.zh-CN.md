@@ -33,7 +33,7 @@
 
 此示例使用 Whisper large-v3-turbo 底座和我们在第二阶段第 800 步保存的 Full 适配器。
 
-先安装 FFmpeg（macOS 可用 `brew install ffmpeg`，Ubuntu 可用 `sudo apt install ffmpeg`）。将示例路径换成自己的录音。
+在 Bash 或 Zsh 里，先确认 Git、Python 3.12（`python3.12`）、curl、tar 和 shasum 可用，并切换到想存放仓库的目录。仓库自带的 WAV 可以直接试跑。转写 MP3 或需要重采样的 WAV 时，请安装 FFmpeg（macOS 可用 `brew install ffmpeg`，Ubuntu 可用 `sudo apt install ffmpeg`）。
 
 ```bash
 git clone https://github.com/OceanKunYue/whisper-mandarin-adaptation.git

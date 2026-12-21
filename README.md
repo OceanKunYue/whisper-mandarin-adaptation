@@ -33,7 +33,7 @@ This repository accompanies *Progressive Low-Rank Adaptation of Whisper for Mand
 
 This example uses the Whisper large-v3-turbo backbone with our Full adapter from Stage 2, step 800.
 
-Install FFmpeg first (`brew install ffmpeg` on macOS or `sudo apt install ffmpeg` on Ubuntu). Replace the example path with your recording.
+In Bash or Zsh, make sure Git, Python 3.12 (`python3.12`), curl, tar and shasum are on your PATH. Start in a directory where you want to clone the repository. The bundled WAV can run without FFmpeg. Install FFmpeg for MP3 and for resampling other WAV files (`brew install ffmpeg` on macOS or `sudo apt install ffmpeg` on Ubuntu).
 
 ```bash
 git clone https://github.com/OceanKunYue/whisper-mandarin-adaptation.git
